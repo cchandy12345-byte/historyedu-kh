@@ -1,0 +1,1709 @@
+<!DOCTYPE html>
+<html lang="km" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HistoryEdu KH — ឃ្លាំងសៀវភៅ និងស្លាយប្រវត្តិវិទ្យា</title>
+  <meta name="description" content="ឃ្លាំងសៀវភៅសង្ខេប វិញ្ញាសាត្រៀមប្រឡង និងស្លាយបង្រៀន PowerPoint (.pptx) មុខវិជ្ជាប្រវត្តិវិទ្យា សម្រាប់គ្រូបង្រៀន និងសិស្សថ្នាក់ទី៧ ដល់ទី១២។" />
+
+  <!-- Google Fonts: Khmer Heritage & Modern Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Battambang:wght@400;700&family=Koulen&family=Moul&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            parchment: '#FAF8F5',
+            parchmentDark: '#F2EDE4',
+            navy: '#0F172A',
+            navyLight: '#1E293B',
+            crimson: '#991B1B',
+            crimsonDark: '#7F1D1D',
+            gold: '#D97706',
+            goldLight: '#FEF3C7',
+          },
+          fontFamily: {
+            moul: ['"Moul"', 'serif'],
+            koulen: ['"Koulen"', 'sans-serif'],
+            battambang: ['"Battambang"', 'sans-serif'],
+            sans: ['"Plus Jakarta Sans"', '"Battambang"', 'sans-serif'],
+          },
+          boxShadow: {
+            soft: '0 10px 30px -10px rgba(15, 23, 42, 0.08)',
+            card: '0 12px 32px -8px rgba(15, 23, 42, 0.10)',
+            gold: '0 10px 25px -5px rgba(217, 119, 6, 0.25)',
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    body {
+      background-color: #FAF8F5;
+      color: #0F172A;
+      font-family: 'Battambang', 'Plus Jakarta Sans', sans-serif;
+    }
+
+    /* Custom subtle Khmer geometric pattern */
+    .khmer-pattern {
+      background-image: radial-gradient(rgba(217, 119, 6, 0.14) 1px, transparent 1px),
+                        radial-gradient(rgba(153, 27, 27, 0.08) 1px, #FAF8F5 1px);
+      background-size: 28px 28px;
+      background-position: 0 0, 14px 14px;
+    }
+
+    .book-spine {
+      box-shadow: inset 10px 0 18px rgba(0, 0, 0, 0.28),
+                  inset -2px 0 4px rgba(255, 255, 255, 0.2),
+                  0 14px 24px -8px rgba(15, 23, 42, 0.35);
+    }
+
+    .slide-frame {
+      box-shadow: 0 14px 26px -8px rgba(15, 23, 42, 0.28),
+                  0 0 0 1px rgba(255, 255, 255, 0.15);
+    }
+
+    /* Custom scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #F2EDE4;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #CBD5E1;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #94A3B8;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-crimson selection:text-white">
+
+  <!-- Toast Notification Banner -->
+  <div id="toast" class="fixed bottom-5 right-5 z-[100] transform translate-y-24 opacity-0 transition-all duration-300 pointer-events-none">
+    <div class="bg-navy text-white px-5 py-3.5 rounded-2xl shadow-2xl border border-gold/40 flex items-center gap-3 max-w-sm">
+      <span id="toast-icon" class="w-8 h-8 rounded-xl bg-gold/20 text-gold flex items-center justify-center shrink-0">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+      </span>
+      <div>
+        <p id="toast-title" class="font-bold text-sm text-amber-300">ជោគជ័យ</p>
+        <p id="toast-msg" class="text-xs text-slate-200 mt-0.5">បានបន្ថែមចូលកន្ត្រកទំនិញរួចរាល់!</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- 1. STICKY TOP NAVIGATION BAR -->
+  <header class="sticky top-0 z-40 bg-parchment/95 backdrop-blur-md border-b border-amber-900/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-18 py-3 gap-3">
+        <!-- Brand Logo & Title -->
+        <a href="#top" class="flex items-center gap-3 group shrink-0">
+          <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-crimson via-red-800 to-navy flex items-center justify-center text-amber-300 shadow-md border border-gold/40 group-hover:scale-105 transition-transform">
+            <!-- Angkor / Heritage Book SVG Icon -->
+            <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 3L9 8h6l-3-5zM5 10h14M6 10v8m4-8v8m4-8v8m4-8v8M3 20h18" />
+            </svg>
+          </div>
+          <div>
+            <div class="flex items-center gap-1.5">
+              <span class="font-sans font-extrabold text-base sm:text-lg tracking-tight text-navy">HistoryEdu <span class="text-crimson">KH</span></span>
+              <span class="hidden sm:inline-block text-[10px] font-sans font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-goldLight text-amber-900 border border-amber-300">វប្បធម៌ & ប្រវត្តិសាស្ត្រ</span>
+            </div>
+            <p class="text-xs text-slate-600 font-battambang leading-tight">ឃ្លាំងសៀវភៅ និងស្លាយប្រវត្តិវិទ្យា</p>
+          </div>
+        </a>
+
+        <!-- Desktop Navigation Links -->
+        <nav class="hidden lg:flex items-center gap-6 text-sm font-bold text-slate-700">
+          <a href="#top" class="hover:text-crimson transition-colors">ទំព័រដើម</a>
+          <button onclick="quickFilter('format', 'pptx')" class="hover:text-crimson transition-colors">ស្លាយបង្រៀន</button>
+          <button onclick="quickFilter('format', 'book')" class="hover:text-crimson transition-colors">សៀវភៅសិក្សា</button>
+          <button onclick="quickFilter('format', 'bundle')" class="hover:text-crimson transition-colors">ឈុតពិសេស</button>
+          <a href="#how-it-works" class="hover:text-crimson transition-colors">របៀបទិញ</a>
+        </nav>
+
+        <!-- Action Controls: Currency Toggle, Seller Demo Button, Cart -->
+        <div class="flex items-center gap-2 sm:gap-2.5">
+          <!-- Currency Toggle ($ USD / ៛ KHR) -->
+          <button id="currency-toggle" onclick="toggleCurrency()" title="ប្តូររូបិយប័ណ្ណ (1$ = 4,100៛)" class="px-2.5 sm:px-3 py-2 rounded-xl bg-white border border-slate-200 hover:border-gold text-xs font-sans font-bold text-navy shadow-sm flex items-center gap-1.5 transition-all">
+            <span id="currency-badge" class="w-5 h-5 rounded-lg bg-amber-100 text-amber-800 flex items-center justify-center font-extrabold">$</span>
+            <span id="currency-label" class="hidden sm:inline">USD ($)</span>
+          </button>
+
+          <!-- Seller Demo Button (+ បន្ថែមផលិតផល) -->
+          <button onclick="openAddProductModal()" class="px-3 py-2 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-900 border border-amber-300/80 text-xs font-bold flex items-center gap-1.5 transition-all shadow-sm">
+            <svg class="w-4 h-4 text-gold" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M12 4v16m8-8H4"/></svg>
+            <span class="hidden md:inline">+ បន្ថែមផលិតផល</span>
+            <span class="md:hidden">បន្ថែម</span>
+          </button>
+
+          <!-- Shopping Cart Button -->
+          <button onclick="toggleCart(true)" class="relative px-3.5 py-2 rounded-xl bg-navy hover:bg-navyLight text-white text-xs sm:text-sm font-bold flex items-center gap-2 shadow-md transition-all">
+            <svg class="w-4 h-4 sm:w-5 sm:h-5 text-amber-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" />
+            </svg>
+            <span class="hidden sm:inline">កន្ត្រក</span>
+            <span id="cart-count" class="px-1.5 py-0.5 text-[11px] font-sans font-extrabold rounded-full bg-crimson text-white min-w-[20px] text-center">0</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- 2. HERO SECTION -->
+  <section id="top" class="relative overflow-hidden khmer-pattern border-b border-amber-900/10">
+    <!-- Decorative subtle aura -->
+    <div class="absolute -top-24 -right-24 w-96 h-96 bg-gold/15 rounded-full blur-3xl pointer-events-none"></div>
+    <div class="absolute top-40 -left-24 w-80 h-80 bg-crimson/10 rounded-full blur-3xl pointer-events-none"></div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 lg:py-20 relative">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+        
+        <!-- Left Hero Copy -->
+        <div class="lg:col-span-7 space-y-6">
+          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white border border-amber-300/80 shadow-sm">
+            <span class="w-2 h-2 rounded-full bg-crimson animate-pulse"></span>
+            <span class="text-xs sm:text-sm font-bold text-navy">ឯកសារជំនួយការបង្រៀន និងរៀនប្រវត្តិវិទ្យា ស្តង់ដារក្រសួងអប់រំ</span>
+          </div>
+
+          <h1 class="font-koulen text-3xl sm:text-4xl lg:text-5xl text-navy leading-[1.28] tracking-wide">
+            បង្រៀនកាន់តែងាយស្រួល រៀនកាន់តែឆាប់ចាំ ជាមួយ<span class="text-crimson underline decoration-gold/60 decoration-4 underline-offset-8">ស្លាយ និងសៀវភៅប្រវត្តិវិទ្យា</span>
+          </h1>
+
+          <p class="text-base sm:text-lg text-slate-700 leading-relaxed max-w-2xl">
+            ប្រភពប្រមូលផ្តុំស្លាយបង្រៀន <span class="font-sans font-bold text-navy">PowerPoint (.pptx)</span> ដែលអាចកែប្រែបាន ១០០% សម្រាប់លោកគ្រូអ្នកគ្រូ និងសៀវភៅសង្ខេបខ្លឹមសារ ផែនទីគំនិត (Mind Map) ព្រមទាំងវិញ្ញាសាត្រៀមប្រឡងបាក់ឌុប សម្រាប់សិស្សានុសិស្ស។
+          </p>
+
+          <!-- Dual Audience CTA Buttons -->
+          <div class="flex flex-col sm:flex-row gap-3.5 pt-2">
+            <button onclick="quickFilter('audience', 'teacher')" class="px-6 py-4 rounded-2xl bg-crimson hover:bg-crimsonDark text-white font-bold text-sm sm:text-base shadow-lg shadow-crimson/25 flex items-center justify-center gap-2.5 transition-all hover:-translate-y-0.5">
+              <svg class="w-5 h-5 text-amber-200" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 12l3-3 3 3 4-4M8 21l4-4 4 4M3 4h18M4 4h16v12a1 1 0 01-1 1H5a1 1 0 01-1-1V4z"/></svg>
+              <span>រកមើលស្លាយបង្រៀន (សម្រាប់គ្រូ)</span>
+            </button>
+
+            <button onclick="quickFilter('audience', 'student')" class="px-6 py-4 rounded-2xl bg-navy hover:bg-navyLight text-white font-bold text-sm sm:text-base shadow-lg shadow-navy/20 flex items-center justify-center gap-2.5 transition-all hover:-translate-y-0.5">
+              <svg class="w-5 h-5 text-amber-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg>
+              <span>រកមើលសៀវភៅ (សម្រាប់សិស្ស)</span>
+            </button>
+          </div>
+
+          <!-- Key Trust Stats -->
+          <div class="grid grid-cols-3 gap-3 sm:gap-6 pt-5 border-t border-amber-900/10">
+            <div class="bg-white/80 backdrop-blur-sm p-3.5 rounded-2xl border border-amber-900/10">
+              <p class="font-sans font-extrabold text-xl sm:text-2xl text-crimson">100+</p>
+              <p class="text-xs sm:text-sm font-bold text-slate-700 mt-0.5">មេរៀនស្លាយ (.pptx)</p>
+            </div>
+            <div class="bg-white/80 backdrop-blur-sm p-3.5 rounded-2xl border border-amber-900/10">
+              <p class="font-koulen text-xl sm:text-2xl text-navy">ថ្នាក់ទី៧–១២</p>
+              <p class="text-xs sm:text-sm font-bold text-slate-700 mt-0.5">គ្រប់កម្រិតមធ្យមសិក្សា</p>
+            </div>
+            <div class="bg-white/80 backdrop-blur-sm p-3.5 rounded-2xl border border-amber-900/10">
+              <p class="font-koulen text-xl sm:text-2xl text-gold">ភ្លាមៗ 24/7</p>
+              <p class="text-xs sm:text-sm font-bold text-slate-700 mt-0.5">ផ្ញើតាម Telegram / Email</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Featured Showcase Card (Bacc II Grade 12 Bundle) -->
+        <div class="lg:col-span-5">
+          <div class="relative bg-gradient-to-br from-navy via-slate-900 to-crimsonDark rounded-3xl p-6 sm:p-7 text-white shadow-2xl border border-gold/40">
+            <!-- Best Seller Ribbon -->
+            <div class="flex items-center justify-between gap-2 mb-5">
+              <span class="px-3 py-1 rounded-full bg-gold text-navy font-sans font-extrabold text-xs uppercase tracking-wider shadow">
+                ★ ឈុតពេញនិយមបំផុត (Bacc II)
+              </span>
+              <span class="text-xs font-sans font-semibold text-amber-200 bg-white/10 px-2.5 py-1 rounded-lg">
+                សន្សំ 25%
+              </span>
+            </div>
+
+            <!-- Simulated Visual Slide + Book Combo Mockup -->
+            <div class="relative h-48 sm:h-52 rounded-2xl bg-gradient-to-tr from-amber-950/80 via-crimson/40 to-slate-800 border border-white/15 p-4 flex items-center justify-center overflow-hidden mb-5">
+              <!-- Slide Preview Mockup -->
+              <div class="w-4/5 h-36 rounded-xl bg-parchment text-navy p-3.5 shadow-xl transform -rotate-2 border-2 border-gold flex flex-col justify-between">
+                <div class="flex items-center justify-between border-b border-amber-900/15 pb-1.5">
+                  <span class="text-[10px] font-bold text-crimson uppercase">មេរៀនទី១ • ប្រវត្តិវិទ្យា ថ្នាក់ទី១២</span>
+                  <span class="text-[10px] font-sans font-bold bg-amber-100 text-amber-900 px-1.5 py-0.5 rounded">16:9 PPTX</span>
+                </div>
+                <div>
+                  <p class="font-koulen text-sm sm:text-base text-navy leading-snug">ប្រទេសកម្ពុជាក្រោមអាណាព្យាបាលបារាំង (១៨៦៣-១៩៥៣)</p>
+                  <div class="mt-1.5 flex gap-1.5">
+                    <span class="h-1.5 w-12 bg-crimson rounded-full"></span>
+                    <span class="h-1.5 w-8 bg-gold rounded-full"></span>
+                    <span class="h-1.5 w-16 bg-slate-300 rounded-full"></span>
+                  </div>
+                </div>
+                <div class="flex items-center justify-between text-[10px] text-slate-500 font-sans">
+                  <span>Fonts: Moul, Koulen, Battambang</span>
+                  <span>Editable 100%</span>
+                </div>
+              </div>
+
+              <!-- Overlapping Mini Book Mockup -->
+              <div class="absolute bottom-3 right-4 w-24 h-32 rounded-r-xl rounded-l-sm bg-gradient-to-b from-crimson to-red-950 border border-amber-300/60 p-2.5 book-spine flex flex-col justify-between transform rotate-3">
+                <span class="text-[8px] font-bold text-amber-300 uppercase tracking-wider">ត្រៀមបាក់ឌុប</span>
+                <p class="font-koulen text-xs text-white leading-tight">សង្ខេប & វិញ្ញាសា ថ្នាក់ទី១២</p>
+                <span class="text-[9px] font-sans font-bold text-amber-200">PDF + Print</span>
+              </div>
+            </div>
+
+            <h2 class="font-koulen text-xl sm:text-2xl text-amber-300 tracking-wide">
+              ឈុតពិសេសត្រៀមបាក់ឌុប ថ្នាក់ទី១២ (ស្លាយ ១៨ មេរៀន + សៀវភៅសង្ខេប)
+            </h2>
+            <p class="text-xs sm:text-sm text-slate-200 mt-2 leading-relaxed">
+              រួមបញ្ចូលស្លាយបង្រៀនគ្រប់ជំពូក ផែនទីកាលប្បវត្តិ និងសៀវភៅសំណួរ-ចម្លើយត្រៀមប្រឡងសញ្ញាបត្រមធ្យមសិក្សាទុតិយភូមិ។
+            </p>
+
+            <div class="mt-5 pt-4 border-t border-white/15 flex items-center justify-between gap-3">
+              <div>
+                <span class="text-xs text-slate-300 line-through font-sans mr-1.5" data-price-usd="21.50">$21.50</span>
+                <span class="text-2xl font-sans font-extrabold text-amber-300" data-price-usd="18.00">$18.00</span>
+              </div>
+              <div class="flex items-center gap-2">
+                <button onclick="openPreviewModal(9)" class="px-3.5 py-2.5 rounded-xl bg-white/15 hover:bg-white/25 text-white text-xs font-bold transition-colors">
+                  មើលគំរូ
+                </button>
+                <button onclick="addToCart(9)" class="px-4 py-2.5 rounded-xl bg-gold hover:bg-amber-500 text-navy font-bold text-xs sm:text-sm shadow-gold transition-all">
+                  + ដាក់ចូលកន្ត្រក
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. SMART FILTER & SEARCH BAR -->
+  <section id="catalog" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-12 pb-6">
+    <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-6">
+      <div>
+        <span class="text-xs font-bold uppercase tracking-wider text-crimson">បណ្ណាល័យឌីជីថល និងសៀវភៅ</span>
+        <h2 class="font-koulen text-2xl sm:text-3xl text-navy mt-1">ស្វែងរកស្លាយបង្រៀន និងសៀវភៅប្រវត្តិវិទ្យា</h2>
+      </div>
+      <p id="result-counter" class="text-sm font-bold text-slate-600 bg-white px-4 py-2 rounded-xl border border-slate-200 self-start md:self-auto">
+        បង្ហាញផលិតផលចំនួន 10 មុខ
+      </p>
+    </div>
+
+    <!-- Filter Container -->
+    <div class="bg-white rounded-3xl p-4 sm:p-6 shadow-soft border border-amber-900/10 space-y-5">
+      <!-- Top Row: Search Input + Grade Select -->
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-3.5">
+        <div class="md:col-span-8 relative">
+          <svg class="w-5 h-5 text-slate-400 absolute left-4 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+          </svg>
+          <input id="search-input" type="text" oninput="applyFilters()" placeholder="ស្វែងរកតាមចំណងជើងមេរៀន ថ្នាក់ទី... ឬប្រធានបទ (ឧ. អង្គរ, បាក់ឌុប, សង្គ្រាមលោក)..." class="w-full pl-12 pr-4 py-3.5 rounded-2xl bg-parchment border border-slate-200 focus:border-crimson focus:ring-2 focus:ring-crimson/15 outline-none text-sm text-navy placeholder:text-slate-400 transition-all" />
+        </div>
+
+        <div class="md:col-span-4">
+          <select id="grade-select" onchange="applyFilters()" class="w-full px-4 py-3.5 rounded-2xl bg-parchment border border-slate-200 focus:border-crimson focus:ring-2 focus:ring-crimson/15 outline-none text-sm font-bold text-navy cursor-pointer">
+            <option value="all">គ្រប់កម្រិតថ្នាក់ (ថ្នាក់ទី៧ – ទី១២)</option>
+            <option value="7">ថ្នាក់ទី៧ (ចក្រភពអង្គរ & អារ្យធម៌)</option>
+            <option value="8">ថ្នាក់ទី៨ (ប្រវត្តិសាស្ត្រខ្មែរ & តំបន់)</option>
+            <option value="9">ថ្នាក់ទី៩ (ត្រៀមប្រឡងឌីប្លូម)</option>
+            <option value="10">ថ្នាក់ទី១០ (ប្រវត្តិសាស្ត្រពិភពលោក & ខ្មែរ)</option>
+            <option value="11">ថ្នាក់ទី១១ (សម័យទំនើប)</option>
+            <option value="12">ថ្នាក់ទី១២ (ត្រៀមប្រឡងបាក់ឌុប)</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Bottom Row: Audience Pills & Format Pills -->
+      <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pt-2 border-t border-slate-100">
+        <!-- Audience Filter Pills -->
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="text-xs font-bold text-slate-500 mr-1">សម្រាប់៖</span>
+          <button onclick="setFilter('audience', 'all')" data-filter-group="audience" data-filter-val="all" class="filter-pill active px-3.5 py-2 rounded-xl text-xs font-bold transition-all bg-navy text-white shadow-sm">
+            ទាំងអស់ (All)
+          </button>
+          <button onclick="setFilter('audience', 'teacher')" data-filter-group="audience" data-filter-val="teacher" class="filter-pill px-3.5 py-2 rounded-xl text-xs font-bold transition-all bg-parchment text-slate-700 hover:bg-amber-100">
+            សម្រាប់គ្រូបង្រៀន
+          </button>
+          <button onclick="setFilter('audience', 'student')" data-filter-group="audience" data-filter-val="student" class="filter-pill px-3.5 py-2 rounded-xl text-xs font-bold transition-all bg-parchment text-slate-700 hover:bg-amber-100">
+            សម្រាប់សិស្ស
+          </button>
+        </div>
+
+        <!-- Format Filter Pills -->
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="text-xs font-bold text-slate-500 mr-1">ប្រភេទឯកសារ៖</span>
+          <button onclick="setFilter('format', 'all')" data-filter-group="format" data-filter-val="all" class="filter-pill active px-3.5 py-2 rounded-xl text-xs font-bold transition-all bg-crimson text-white shadow-sm">
+            ទាំងអស់
+          </button>
+          <button onclick="setFilter('format', 'pptx')" data-filter-group="format" data-filter-val="pptx" class="filter-pill px-3.5 py-2 rounded-xl text-xs font-bold transition-all bg-parchment text-slate-700 hover:bg-amber-100">
+            ស្លាយ PowerPoint (.pptx)
+          </button>
+          <button onclick="setFilter('format', 'book')" data-filter-group="format" data-filter-val="book" class="filter-pill px-3.5 py-2 rounded-xl text-xs font-bold transition-all bg-parchment text-slate-700 hover:bg-amber-100">
+            សៀវភៅ (PDF / បោះពុម្ព)
+          </button>
+          <button onclick="setFilter('format', 'bundle')" data-filter-group="format" data-filter-val="bundle" class="filter-pill px-3.5 py-2 rounded-xl text-xs font-bold transition-all bg-parchment text-slate-700 hover:bg-amber-100">
+            ឈុតពិសេស (Bundle)
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. PRODUCT CATALOG GRID -->
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-16">
+    <div id="product-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+      <!-- Products rendered dynamically via JS -->
+    </div>
+
+    <!-- Empty State -->
+    <div id="empty-state" class="hidden text-center py-16 bg-white rounded-3xl border border-slate-200 mt-4">
+      <div class="w-16 h-16 rounded-2xl bg-amber-100 text-gold mx-auto flex items-center justify-center mb-4">
+        <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.172 16.172a4 4 0 015.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+      </div>
+      <h3 class="font-koulen text-xl text-navy">រកមិនឃើញឯកសារដែលលោកអ្នកស្វែងរកទេ</h3>
+      <p class="text-sm text-slate-600 mt-1">សូមសាកល្បងផ្លាស់ប្តូរពាក្យគន្លឹះ ឬកំណត់តម្រងឡើងវិញ។</p>
+      <button onclick="resetFilters()" class="mt-4 px-5 py-2.5 rounded-xl bg-navy text-white text-xs font-bold hover:bg-navyLight">
+        បង្ហាញផលិតផលទាំងអស់ឡើងវិញ
+      </button>
+    </div>
+  </main>
+
+  <!-- 7. HOW IT WORKS & FAQ SECTION -->
+  <section id="how-it-works" class="bg-parchmentDark/70 border-t border-amber-900/10 py-16">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-2xl mx-auto mb-12">
+        <span class="text-xs font-bold uppercase tracking-wider text-crimson">ងាយស្រួល រហ័ស និងទុកចិត្តបាន</span>
+        <h2 class="font-koulen text-2xl sm:text-3xl text-navy mt-1">របៀបបញ្ជាទិញ និងទទួលឯកសារ</h2>
+        <p class="text-sm text-slate-600 mt-2">សម្រាប់ឯកសារឌីជីថល (.pptx / PDF) លោកអ្នកនឹងទទួលបានភ្លាមៗតាម Telegram ឬ Email ក្រោយបង់ប្រាក់រួច។</p>
+      </div>
+
+      <!-- 3 Steps -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-14">
+        <div class="bg-white p-6 rounded-3xl border border-amber-900/10 shadow-soft">
+          <div class="w-12 h-12 rounded-2xl bg-crimson text-white font-sans font-extrabold text-lg flex items-center justify-center mb-4">១</div>
+          <h3 class="font-koulen text-lg text-navy">ជ្រើសរើសស្លាយ ឬសៀវភៅ</h3>
+          <p class="text-sm text-slate-600 mt-2 leading-relaxed">ចុច «មើលគំរូ» ដើម្បីពិនិត្យមាតិកាមេរៀន និងគំរូស្លាយជាមុន រួចចុច «ដាក់ចូលកន្ត្រក»។</p>
+        </div>
+
+        <div class="bg-white p-6 rounded-3xl border border-amber-900/10 shadow-soft">
+          <div class="w-12 h-12 rounded-2xl bg-gold text-navy font-sans font-extrabold text-lg flex items-center justify-center mb-4">២</div>
+          <h3 class="font-koulen text-lg text-navy">ទូទាត់តាម ABA / ACLEDA / Wing</h3>
+          <p class="text-sm text-slate-600 mt-2 leading-relaxed">ស្កេន QR Code (KHQR) យ៉ាងងាយស្រួល និងបំពេញឈ្មោះគណនី Telegram ឬលេខទូរស័ព្ទរបស់អ្នក។</p>
+        </div>
+
+        <div class="bg-white p-6 rounded-3xl border border-amber-900/10 shadow-soft">
+          <div class="w-12 h-12 rounded-2xl bg-navy text-amber-300 font-sans font-extrabold text-lg flex items-center justify-center mb-4">៣</div>
+          <h3 class="font-koulen text-lg text-navy">ទទួលឯកសារភ្លាមៗ ឬដឹកដល់ផ្ទះ</h3>
+          <p class="text-sm text-slate-600 mt-2 leading-relaxed">ទទួលបានតំណទាញយក Google Drive / Telegram ភ្លាមៗ ឬសេវាដឹកជញ្ជូន ២៥ ខេត្ត-ក្រុង សម្រាប់សៀវភៅបោះពុម្ព។</p>
+        </div>
+      </div>
+
+      <!-- FAQ Accordion -->
+      <div class="max-w-3xl mx-auto bg-white rounded-3xl p-6 sm:p-8 border border-amber-900/10 shadow-soft">
+        <h3 class="font-koulen text-xl text-navy mb-5 flex items-center gap-2">
+          <span class="w-2.5 h-6 bg-crimson rounded-full"></span>
+          សំណួរដែលសួរញឹកញាប់ (FAQ)
+        </h3>
+        <div class="space-y-3">
+          <details class="group bg-parchment rounded-2xl p-4 border border-slate-200/70" open>
+            <summary class="font-bold text-sm sm:text-base text-navy cursor-pointer list-none flex items-center justify-between">
+              <span>តើស្លាយ PowerPoint (.pptx) អាចកែប្រែអក្សរ និងបន្ថែមរូបភាពបានដែរឬទេ?</span>
+              <span class="text-crimson font-sans font-bold group-open:rotate-45 transition-transform">+</span>
+            </summary>
+            <p class="text-xs sm:text-sm text-slate-600 mt-2.5 leading-relaxed">
+              បាទ/ចាស! ស្លាយទាំងអស់ជា File PowerPoint ដើម (.pptx 16:9) ដែលលោកគ្រូអ្នកគ្រូអាចកែប្រែអក្សរ ប្តូរពណ៌ បន្ថែមសំណួរ ឬលុបចំណុចណាមួយបាន ១០០% ព្រមទាំងមានភ្ជាប់មកជាមួយនូវ Font ខ្មែរ (Moul, Koulen, Battambang) រួចជាស្រេច។
+            </p>
+          </details>
+
+          <details class="group bg-parchment rounded-2xl p-4 border border-slate-200/70">
+            <summary class="font-bold text-sm sm:text-base text-navy cursor-pointer list-none flex items-center justify-between">
+              <span>តើសៀវភៅសង្ខេបមានលក់ជា PDF ឬជាសៀវភៅបោះពុម្ព?</span>
+              <span class="text-crimson font-sans font-bold group-open:rotate-45 transition-transform">+</span>
+            </summary>
+            <p class="text-xs sm:text-sm text-slate-600 mt-2.5 leading-relaxed">
+              យើងមានជម្រើសទាំងពីរ! សិស្សានុសិស្សអាចទិញជា File PDF ច្បាស់ត្រជាក់ភ្នែកសម្រាប់អានលើទូរស័ព្ទ/iPad ឬបញ្ជាទិញជាសៀវភៅបោះពុម្ពពណ៌ធម្មជាតិ ដឹកជញ្ជូនដល់ទីតាំងទូទាំងប្រទេសកម្ពុជា។
+            </p>
+          </details>
+
+          <details class="group bg-parchment rounded-2xl p-4 border border-slate-200/70">
+            <summary class="font-bold text-sm sm:text-base text-navy cursor-pointer list-none flex items-center justify-between">
+              <span>តើមានលេខកូដបញ្ចុះតម្លៃពិសេសសម្រាប់ការទិញច្រើនមុខដែរឬទេ?</span>
+              <span class="text-crimson font-sans font-bold group-open:rotate-45 transition-transform">+</span>
+            </summary>
+            <p class="text-xs sm:text-sm text-slate-600 mt-2.5 leading-relaxed">
+              លោកអ្នកអាចប្រើលេខកូដ <span class="font-sans font-bold text-crimson bg-red-50 px-2 py-0.5 rounded">HISTORY2026</span> នៅក្នុងកន្ត្រកទំនិញ ដើម្បីទទួលបានការបញ្ចុះតម្លៃ 15% ភ្លាមៗលើគ្រប់ការបញ្ជាទិញ!
+            </p>
+          </details>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER WITH GITHUB / VERCEL DEPLOYMENT READINESS -->
+  <footer class="bg-navy text-slate-300 border-t border-gold/20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-8 pb-8 border-b border-white/10">
+        <div class="md:col-span-5 space-y-3">
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-xl bg-crimson flex items-center justify-center text-amber-300 border border-gold/40">
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 3L9 8h6l-3-5zM5 10h14M6 10v8m4-8v8m4-8v8m4-8v8M3 20h18" />
+              </svg>
+            </div>
+            <div>
+              <span class="font-sans font-extrabold text-lg text-white">HistoryEdu <span class="text-amber-400">KH</span></span>
+              <p class="text-xs text-slate-400">ឃ្លាំងសៀវភៅ និងស្លាយប្រវត្តិវិទ្យា</p>
+            </div>
+          </div>
+          <p class="text-xs sm:text-sm text-slate-400 leading-relaxed max-w-md">
+            រួមចំណែកលើកកម្ពស់ការបង្រៀន និងការសិក្សាមុខវិជ្ជាប្រវត្តិវិទ្យានៅកម្ពុជា តាមរយៈមេឌៀស្លាយទំនើប និងសៀវភៅសង្ខេបងាយយល់។
+          </p>
+        </div>
+
+        <div class="md:col-span-3 space-y-2 text-xs sm:text-sm">
+          <h4 class="font-koulen text-base text-amber-300 tracking-wide">តំណភ្ជាប់រហ័ស</h4>
+          <ul class="space-y-1.5">
+            <li><button onclick="quickFilter('audience', 'teacher')" class="hover:text-amber-300 transition-colors">ស្លាយបង្រៀនសម្រាប់គ្រូ</button></li>
+            <li><button onclick="quickFilter('audience', 'student')" class="hover:text-amber-300 transition-colors">សៀវភៅសង្ខេបសម្រាប់សិស្ស</button></li>
+            <li><button onclick="quickFilter('grade', '12')" class="hover:text-amber-300 transition-colors">ឯកសារត្រៀមបាក់ឌុប ថ្នាក់ទី១២</button></li>
+            <li><a href="#how-it-works" class="hover:text-amber-300 transition-colors">របៀបទិញ និងទូទាត់ប្រាក់</a></li>
+          </ul>
+        </div>
+
+        <div class="md:col-span-4 space-y-3 text-xs sm:text-sm">
+          <h4 class="font-koulen text-base text-amber-300 tracking-wide">ទំនាក់ទំនង & Deployment</h4>
+          <p class="text-slate-400">Telegram Support: <span class="text-white font-sans font-semibold">@HistoryEduKH_Admin</span></p>
+          <p class="text-slate-400">ទីតាំង៖ រាជធានីភ្នំពេញ ប្រទេសកម្ពុជា</p>
+          
+          <!-- GitHub & Vercel Deployment Readiness Badge -->
+          <div class="inline-flex flex-wrap items-center gap-2 px-3 py-2 rounded-xl bg-white/5 border border-white/15 text-[11px] font-sans text-slate-200">
+            <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+            <span>Static Single-File Architecture • Ready for <strong>GitHub</strong> & <strong>Vercel</strong></span>
+          </div>
+        </div>
+      </div>
+
+      <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-400 font-sans">
+        <p>© 2026 HistoryEdu KH. រក្សាសិទ្ធិគ្រប់យ៉ាង។</p>
+        <p>Designed for Cambodian Teachers & Students 🇰🇭</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ===================================================================== -->
+  <!-- 5. INTERACTIVE PRODUCT PREVIEW MODAL                                  -->
+  <!-- ===================================================================== -->
+  <div id="preview-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-navy/75 backdrop-blur-sm">
+    <div class="bg-white rounded-3xl max-w-3xl w-full max-h-[90vh] overflow-y-auto shadow-2xl border border-amber-900/15">
+      <!-- Modal Header -->
+      <div class="sticky top-0 z-10 bg-white/95 backdrop-blur px-6 py-4 border-b border-slate-100 flex items-center justify-between gap-4">
+        <div class="flex items-center gap-2">
+          <span id="modal-badge" class="px-2.5 py-1 rounded-lg bg-crimson/10 text-crimson text-xs font-bold">ស្លាយបង្រៀន</span>
+          <span id="modal-grade" class="px-2.5 py-1 rounded-lg bg-amber-100 text-amber-900 text-xs font-bold">ថ្នាក់ទី១២</span>
+        </div>
+        <button onclick="closePreviewModal()" class="w-9 h-9 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 flex items-center justify-center font-bold transition-colors">
+          ✕
+        </button>
+      </div>
+
+      <!-- Modal Content -->
+      <div class="p-6 space-y-6">
+        <div>
+          <h3 id="modal-title" class="font-koulen text-xl sm:text-2xl text-navy leading-snug">ចំណងជើងផលិតផល</h3>
+          <p id="modal-desc" class="text-sm text-slate-600 mt-2 leading-relaxed">ការពិពណ៌នា</p>
+        </div>
+
+        <!-- Interactive Mini Slide / Page Previewer -->
+        <div class="bg-parchment rounded-2xl p-4 sm:p-5 border border-amber-900/15">
+          <div class="flex items-center justify-between mb-3">
+            <span class="text-xs font-bold text-navy flex items-center gap-1.5">
+              <span class="w-2 h-2 rounded-full bg-gold"></span>
+              គំរូមើលជាមុន (Interactive Sample Preview)
+            </span>
+            <div class="flex items-center gap-1.5" id="slide-switcher">
+              <!-- Slide 1, 2, 3 buttons injected by JS -->
+            </div>
+          </div>
+
+          <!-- Simulated Slide Canvas -->
+          <div id="slide-canvas" class="rounded-2xl bg-gradient-to-br from-navy via-slate-900 to-crimsonDark text-white p-5 sm:p-7 min-h-[210px] flex flex-col justify-between border-2 border-gold/50 shadow-lg transition-all">
+            <div class="flex items-center justify-between text-[11px] text-amber-300 font-sans border-b border-white/15 pb-2">
+              <span id="slide-header-left">HistoryEdu KH • Sample</span>
+              <span id="slide-header-right">Slide 1 / 3</span>
+            </div>
+            <div class="my-4">
+              <h4 id="slide-sample-heading" class="font-koulen text-lg sm:text-xl text-amber-300">ចំណងជើងស្លាយគំរូ</h4>
+              <p id="slide-sample-body" class="text-xs sm:text-sm text-slate-100 mt-2 leading-relaxed">ខ្លឹមសារសង្ខេបគំរូ...</p>
+            </div>
+            <div class="flex items-center justify-between text-[11px] text-slate-300 font-sans pt-2 border-t border-white/10">
+              <span>រចនាបថ៖ អក្សរធំច្បាស់ ងាយស្រួលបង្ហាញលើ Projector</span>
+              <span class="text-amber-300 font-bold">16:9 Widescreen</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Table of Contents & File Specs -->
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-5">
+          <div class="md:col-span-7 bg-slate-50 rounded-2xl p-4 border border-slate-200/80">
+            <h4 class="font-bold text-sm text-navy mb-2.5">មាតិកាមេរៀនសំខាន់ៗ៖</h4>
+            <ul id="modal-toc" class="space-y-1.5 text-xs sm:text-sm text-slate-700">
+              <!-- TOC items -->
+            </ul>
+          </div>
+
+          <div class="md:col-span-5 bg-amber-50/70 rounded-2xl p-4 border border-amber-200/80 space-y-2.5 text-xs">
+            <h4 class="font-bold text-sm text-amber-950">លក្ខណៈបច្ចេកទេសឯកសារ៖</h4>
+            <div class="flex justify-between py-1 border-b border-amber-200/60">
+              <span class="text-slate-600">ទម្រង់ File៖</span>
+              <span id="modal-spec-format" class="font-sans font-bold text-navy">.PPTX (Editable)</span>
+            </div>
+            <div class="flex justify-between py-1 border-b border-amber-200/60">
+              <span class="text-slate-600">ចំនួនមេរៀន/ទំព័រ៖</span>
+              <span id="modal-spec-count" class="font-bold text-navy">១៨ មេរៀន</span>
+            </div>
+            <div class="flex justify-between py-1 border-b border-amber-200/60">
+              <span class="text-slate-600">ពុម្ពអក្សរ (Fonts)៖</span>
+              <span class="font-sans font-bold text-navy">Moul, Koulen, Battambang</span>
+            </div>
+            <div class="flex justify-between py-1">
+              <span class="text-slate-600">ការដឹកជញ្ជូន/ផ្ញើ៖</span>
+              <span class="font-bold text-emerald-700">Telegram / Email ភ្លាមៗ</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Modal Footer CTA -->
+        <div class="pt-4 border-t border-slate-100 flex flex-col sm:flex-row items-center justify-between gap-4">
+          <div>
+            <span class="text-xs text-slate-500 block">តម្លៃសរុប៖</span>
+            <span id="modal-price" class="text-2xl font-sans font-extrabold text-crimson">$15.00</span>
+          </div>
+          <div class="flex items-center gap-3 w-full sm:w-auto">
+            <button onclick="closePreviewModal()" class="flex-1 sm:flex-initial px-5 py-3 rounded-xl border border-slate-200 text-slate-700 font-bold text-sm hover:bg-slate-50">
+              បិទ
+            </button>
+            <button id="modal-add-btn" class="flex-1 sm:flex-initial px-6 py-3 rounded-xl bg-crimson hover:bg-crimsonDark text-white font-bold text-sm shadow-lg shadow-crimson/20 transition-all">
+              + ដាក់ចូលកន្ត្រកទំនិញ
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- 6. SLIDE-OVER SHOPPING CART DRAWER                                    -->
+  <!-- ===================================================================== -->
+  <div id="cart-drawer" class="fixed inset-0 z-50 hidden">
+    <div onclick="toggleCart(false)" class="absolute inset-0 bg-navy/60 backdrop-blur-xs"></div>
+    <div class="absolute right-0 top-0 bottom-0 w-full max-w-md bg-white shadow-2xl flex flex-col">
+      <!-- Drawer Header -->
+      <div class="px-6 py-4 bg-navy text-white flex items-center justify-between">
+        <div class="flex items-center gap-2.5">
+          <svg class="w-5 h-5 text-amber-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/></svg>
+          <h3 class="font-koulen text-lg tracking-wide">កន្ត្រកទំនិញរបស់អ្នក</h3>
+        </div>
+        <button onclick="toggleCart(false)" class="w-8 h-8 rounded-lg bg-white/10 hover:bg-white/20 flex items-center justify-center text-sm font-bold">✕</button>
+      </div>
+
+      <!-- Cart Items List -->
+      <div id="cart-items-container" class="flex-1 overflow-y-auto p-5 space-y-3.5 bg-parchment/50">
+        <!-- Rendered by JS -->
+      </div>
+
+      <!-- Promo Code & Summary Footer -->
+      <div class="p-5 bg-white border-t border-slate-200 space-y-4">
+        <!-- Promo Code Box -->
+        <div>
+          <label class="text-xs font-bold text-slate-600 block mb-1.5">លេខកូដបញ្ចុះតម្លៃ (សាកល្បង៖ <span class="font-sans text-crimson">HISTORY2026</span>)</label>
+          <div class="flex gap-2">
+            <input id="promo-input" type="text" placeholder="បញ្ចូលកូដ HISTORY2026" class="flex-1 px-3.5 py-2 rounded-xl bg-parchment border border-slate-200 text-xs font-sans uppercase font-bold focus:border-crimson outline-none" />
+            <button onclick="applyPromoCode()" class="px-4 py-2 rounded-xl bg-navy hover:bg-navyLight text-white text-xs font-bold transition-colors">
+              ប្រើកូដ
+            </button>
+          </div>
+          <p id="promo-status" class="text-xs mt-1 hidden"></p>
+        </div>
+
+        <!-- Totals -->
+        <div class="space-y-1.5 text-sm border-t border-slate-100 pt-3">
+          <div class="flex justify-between text-slate-600">
+            <span>សរុបបឋម៖</span>
+            <span id="cart-subtotal" class="font-sans font-bold text-navy">$0.00</span>
+          </div>
+          <div id="discount-row" class="hidden justify-between text-emerald-700 font-bold">
+            <span>បញ្ចុះតម្លៃ (15%)៖</span>
+            <span id="cart-discount" class="font-sans">-$0.00</span>
+          </div>
+          <div class="flex justify-between text-base font-extrabold text-navy pt-1 border-t border-slate-100">
+            <span>ទឹកប្រាក់ត្រូវទូទាត់៖</span>
+            <span id="cart-total" class="font-sans text-crimson text-lg">$0.00</span>
+          </div>
+        </div>
+
+        <button id="proceed-checkout-btn" onclick="openCheckoutModal()" disabled class="w-full py-3.5 rounded-2xl bg-crimson hover:bg-crimsonDark disabled:bg-slate-300 disabled:cursor-not-allowed text-white font-bold text-sm shadow-lg transition-all">
+          បន្តទៅការទូទាត់ប្រាក់ (Checkout)
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- 6B. CAMBODIA CHECKOUT & KHQR PAYMENT MODAL                            -->
+  <!-- ===================================================================== -->
+  <div id="checkout-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-navy/75 backdrop-blur-sm">
+    <div class="bg-white rounded-3xl max-w-2xl w-full max-h-[92vh] overflow-y-auto shadow-2xl border border-amber-900/15">
+      <div class="px-6 py-4 bg-navy text-white flex items-center justify-between sticky top-0 z-10">
+        <h3 class="font-koulen text-lg sm:text-xl text-amber-300">បញ្ជាក់ការបញ្ជាទិញ និងទូទាត់ប្រាក់ (KHQR)</h3>
+        <button onclick="closeCheckoutModal()" class="w-8 h-8 rounded-lg bg-white/10 hover:bg-white/20 flex items-center justify-center font-bold">✕</button>
+      </div>
+
+      <!-- Checkout Form View -->
+      <form id="checkout-form" onsubmit="submitOrder(event)" class="p-6 space-y-5">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-xs font-bold text-navy mb-1.5">ឈ្មោះអ្នកទិញ (គ្រូ ឬ សិស្ស) *</label>
+            <input id="cust-name" type="text" required placeholder="ឧ. សុខ ចាន់ណា" class="w-full px-3.5 py-2.5 rounded-xl bg-parchment border border-slate-200 focus:border-crimson outline-none text-sm" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-navy mb-1.5">គណនី Telegram ឬ លេខទូរស័ព្ទ *</label>
+            <input id="cust-telegram" type="text" required placeholder="ឧ. @channa_kh ឬ 012 345 678" class="w-full px-3.5 py-2.5 rounded-xl bg-parchment border border-slate-200 focus:border-crimson outline-none text-sm" />
+          </div>
+        </div>
+
+        <!-- Delivery Method -->
+        <div>
+          <label class="block text-xs font-bold text-navy mb-1.5">វិធីទទួលឯកសារ / សៀវភៅ *</label>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <label class="cursor-pointer border border-slate-200 rounded-2xl p-3 flex items-start gap-2.5 has-[:checked]:border-crimson has-[:checked]:bg-red-50/40">
+              <input type="radio" name="delivery" value="ផ្ញើតាម Telegram ភ្លាមៗ (Digital File)" checked onchange="toggleAddressField(false)" class="mt-1 accent-crimson" />
+              <div>
+                <span class="block text-xs font-bold text-navy">ផ្ញើតាម Telegram ភ្លាមៗ</span>
+                <span class="block text-[11px] text-slate-500">សម្រាប់ស្លាយ .pptx និងសៀវភៅ PDF (ឥតគិតថ្លៃ)</span>
+              </div>
+            </label>
+            <label class="cursor-pointer border border-slate-200 rounded-2xl p-3 flex items-start gap-2.5 has-[:checked]:border-crimson has-[:checked]:bg-red-50/40">
+              <input type="radio" name="delivery" value="ដឹកជញ្ជូនដល់ផ្ទះ (២៥ ខេត្ត-ក្រុង)" onchange="toggleAddressField(true)" class="mt-1 accent-crimson" />
+              <div>
+                <span class="block text-xs font-bold text-navy">ដឹកជញ្ជូនដល់ផ្ទះ (Print Book)</span>
+                <span class="block text-[11px] text-slate-500">សម្រាប់សៀវភៅបោះពុម្ព ទូទាំងប្រទេស</span>
+              </div>
+            </label>
+          </div>
+        </div>
+
+        <div id="address-box" class="hidden">
+          <label class="block text-xs font-bold text-navy mb-1.5">អាសយដ្ឋានដឹកជញ្ជូន (ខេត្ត/ក្រុង, ស្រុក/ខណ្ឌ)</label>
+          <input id="cust-address" type="text" placeholder="ឧ. ផ្ទះលេខ១២ ផ្លូវ២៧១ សង្កាត់ទឹកថ្លា រាជធានីភ្នំពេញ" class="w-full px-3.5 py-2.5 rounded-xl bg-parchment border border-slate-200 focus:border-crimson outline-none text-sm" />
+        </div>
+
+        <!-- Payment Method Tabs (ABA KHQR, ACLEDA, Wing) -->
+        <div class="bg-parchment rounded-2xl p-4 border border-amber-900/15">
+          <label class="block text-xs font-bold text-navy mb-2.5">ជ្រើសរើសធនាគារទូទាត់ (KHQR Scan):</label>
+          <div class="grid grid-cols-3 gap-2 mb-4">
+            <button type="button" onclick="selectBank('ABA KHQR')" data-bank="ABA KHQR" class="bank-tab active py-2 px-3 rounded-xl text-xs font-sans font-extrabold bg-[#005D7B] text-white shadow">
+              ABA KHQR
+            </button>
+            <button type="button" onclick="selectBank('ACLEDA Bank')" data-bank="ACLEDA Bank" class="bank-tab py-2 px-3 rounded-xl text-xs font-sans font-extrabold bg-white text-slate-700 border border-slate-200">
+              ACLEDA
+            </button>
+            <button type="button" onclick="selectBank('Wing Bank')" data-bank="Wing Bank" class="bank-tab py-2 px-3 rounded-xl text-xs font-sans font-extrabold bg-white text-slate-700 border border-slate-200">
+              Wing Bank
+            </button>
+          </div>
+
+          <!-- Stylized KHQR Payment Card -->
+          <div class="max-w-xs mx-auto bg-white rounded-2xl overflow-hidden shadow-md border border-slate-200">
+            <div class="bg-[#E1232E] text-white text-center py-2 font-sans font-extrabold tracking-widest text-sm">
+              KHQR
+            </div>
+            <div class="p-4 text-center">
+              <p class="text-xs font-sans font-bold text-slate-500 uppercase" id="selected-bank-label">ABA KHQR • MERCHANT</p>
+              <p class="text-sm font-extrabold text-navy mt-0.5">HISTORYEDU KH STORE</p>
+              <p id="khqr-amount-display" class="text-xl font-sans font-extrabold text-crimson mt-1">$0.00</p>
+
+              <!-- Crisp SVG Stylized QR Code -->
+              <div class="my-3 w-36 h-36 mx-auto p-2.5 bg-white border-2 border-slate-900 rounded-xl flex items-center justify-center relative">
+                <svg class="w-full h-full text-navy" viewBox="0 0 100 100" fill="currentColor">
+                  <path d="M10 10h25v25H10V10zm5 5v15h15V15H15zm5 5h5v5h-5v-5zm45-10h25v25H65V10zm5 5v15h15V15H70zm5 5h5v5h-5v-5zM10 65h25v25H10V65zm5 5v15h15V70H15zm5 5h5v5h-5v-5zm25-55h5v10h-5V20zm10 0h5v5h-5v-5zm-10 15h10v5H45v-5zm-25 10h10v5H20v-5zm15 0h5v10h-5V45zm10 5h10v5H45v-5zm15-5h5v10h-5V45zm10 0h10v5H70v-5zm-25 15h5v10h-5V60zm10 5h10v5H55v-5zm15-5h5v15h-5V60zm10 5h10v5H80v-5zM45 75h10v5H45v-5zm15 10h15v5H60v-5zm20-5h10v10H80V80z"/>
+                </svg>
+                <span class="absolute bg-crimson text-white font-sans font-extrabold text-[10px] px-1.5 py-0.5 rounded">៛/$</span>
+              </div>
+              <p class="text-[11px] text-slate-500">ស្កេនដើម្បីទូទាត់ រួចចុចប៊ូតុងខាងក្រោម</p>
+            </div>
+          </div>
+        </div>
+
+        <button type="submit" class="w-full py-3.5 rounded-2xl bg-crimson hover:bg-crimsonDark text-white font-bold text-sm sm:text-base shadow-lg shadow-crimson/25 transition-all">
+          ✓ បញ្ជាក់ការបញ្ជាទិញ (Confirm Order)
+        </button>
+      </form>
+
+      <!-- Instant Digital Receipt View (Shown after submit) -->
+      <div id="receipt-view" class="hidden p-6 space-y-5">
+        <div class="text-center">
+          <div class="w-14 h-14 rounded-full bg-emerald-100 text-emerald-700 mx-auto flex items-center justify-center mb-3">
+            <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg>
+          </div>
+          <h4 class="font-koulen text-2xl text-navy">ការបញ្ជាទិញទទួលបានជោគជ័យ!</h4>
+          <p class="text-xs sm:text-sm text-slate-600 mt-1">សូមចម្លងវិក្កយបត្រខាងក្រោម ហើយផ្ញើទៅកាន់ Telegram របស់យើងដើម្បីទទួលឯកសារភ្លាមៗ។</p>
+        </div>
+
+        <div class="bg-parchment rounded-2xl p-4 border border-amber-900/15">
+          <pre id="receipt-summary-text" class="text-xs font-battambang whitespace-pre-wrap text-navy leading-relaxed"></pre>
+        </div>
+
+        <div class="flex flex-col sm:flex-row gap-3">
+          <button onclick="copyReceiptText()" class="flex-1 py-3 rounded-xl bg-navy hover:bg-navyLight text-white font-bold text-xs sm:text-sm flex items-center justify-center gap-2">
+            <svg class="w-4 h-4 text-amber-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 5H6a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-1M8 5a2 2 0 002 2h2a2 2 0 002-2M8 5a2 2 0 012-2h2a2 2 0 012 2"/></svg>
+            ចម្លងសារបញ្ជាទិញ (Copy Order)
+          </button>
+          <button onclick="finishAndResetOrder()" class="flex-1 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs sm:text-sm">
+            រួចរាល់ (Done)
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- SELLER DEMO MODAL (+ បន្ថែមផលិតផល)                                   -->
+  <!-- ===================================================================== -->
+  <div id="add-product-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-navy/75 backdrop-blur-sm">
+    <div class="bg-white rounded-3xl max-w-lg w-full shadow-2xl border border-amber-900/15 overflow-hidden">
+      <div class="px-6 py-4 bg-navy text-white flex items-center justify-between">
+        <h3 class="font-koulen text-lg text-amber-300">+ បន្ថែមសៀវភៅ ឬស្លាយថ្មី (Seller Demo)</h3>
+        <button onclick="closeAddProductModal()" class="w-8 h-8 rounded-lg bg-white/10 hover:bg-white/20 flex items-center justify-center font-bold">✕</button>
+      </div>
+
+      <form onsubmit="handleAddProduct(event)" class="p-6 space-y-4">
+        <div>
+          <label class="block text-xs font-bold text-navy mb-1">ចំណងជើងសៀវភៅ ឬស្លាយ *</label>
+          <input id="new-title" type="text" required placeholder="ឧ. ស្លាយបង្រៀនប្រវត្តិវិទ្យា ថ្នាក់ទី១២ (ជំពូកទី២)" class="w-full px-3.5 py-2.5 rounded-xl bg-parchment border border-slate-200 text-sm outline-none focus:border-crimson" />
+        </div>
+
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-bold text-navy mb-1">កម្រិតថ្នាក់ *</label>
+            <select id="new-grade" class="w-full px-3 py-2.5 rounded-xl bg-parchment border border-slate-200 text-sm font-bold">
+              <option value="7">ថ្នាក់ទី៧</option>
+              <option value="8">ថ្នាក់ទី៨</option>
+              <option value="9">ថ្នាក់ទី៩</option>
+              <option value="10">ថ្នាក់ទី១០</option>
+              <option value="11">ថ្នាក់ទី១១</option>
+              <option value="12" selected>ថ្នាក់ទី១២</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-navy mb-1">តម្លៃ (USD $) *</label>
+            <input id="new-price" type="number" step="0.5" min="1" required value="10.00" class="w-full px-3.5 py-2.5 rounded-xl bg-parchment border border-slate-200 text-sm font-sans font-bold outline-none focus:border-crimson" />
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-bold text-navy mb-1">ប្រភេទឯកសារ *</label>
+            <select id="new-format" class="w-full px-3 py-2.5 rounded-xl bg-parchment border border-slate-200 text-sm font-bold">
+              <option value="pptx">ស្លាយ PowerPoint (.pptx)</option>
+              <option value="book">សៀវភៅ (PDF / បោះពុម្ព)</option>
+              <option value="bundle">ឈុតពិសេស (Bundle)</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-navy mb-1">គោលដៅអ្នកប្រើប្រាស់ *</label>
+            <select id="new-audience" class="w-full px-3 py-2.5 rounded-xl bg-parchment border border-slate-200 text-sm font-bold">
+              <option value="teacher">សម្រាប់គ្រូបង្រៀន</option>
+              <option value="student">សម្រាប់សិស្ស</option>
+            </select>
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold text-navy mb-1">ចំនួនមេរៀន ឬទំព័រ *</label>
+          <input id="new-count" type="text" required value="១២ មេរៀន (PPTX)" class="w-full px-3.5 py-2.5 rounded-xl bg-parchment border border-slate-200 text-sm outline-none focus:border-crimson" />
+        </div>
+
+        <div class="pt-2 flex justify-end gap-2">
+          <button type="button" onclick="closeAddProductModal()" class="px-4 py-2.5 rounded-xl border border-slate-200 text-xs font-bold text-slate-600">បោះបង់</button>
+          <button type="submit" class="px-5 py-2.5 rounded-xl bg-crimson hover:bg-crimsonDark text-white text-xs font-bold shadow">បង្ហោះលក់ភ្លាមៗ</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- JAVASCRIPT APPLICATION LOGIC                                          -->
+  <!-- ===================================================================== -->
+  <script>
+    // Exchange Rate: 1 USD = 4,100 KHR
+    const EXCHANGE_RATE = 4100;
+    let currency = 'USD'; // 'USD' or 'KHR'
+
+    // Active Filter State
+    let filters = {
+      search: '',
+      audience: 'all',
+      format: 'all',
+      grade: 'all'
+    };
+
+    // Shopping Cart & Promo State
+    let cart = [];
+    let promoApplied = false;
+    let selectedBank = 'ABA KHQR';
+
+    // Initial 10 Realistic Cambodian History Products (Grades 7–12)
+    let products = [
+      {
+        id: 1,
+        title: 'ឈុតស្លាយបង្រៀនប្រវត្តិវិទ្យា ថ្នាក់ទី១២ ពេញមួយឆ្នាំ (១៨ មេរៀន)',
+        grade: '12',
+        gradeLabel: 'ថ្នាក់ទី១២ (បាក់ឌុប)',
+        format: 'pptx',
+        formatBadge: '.PPTX 16:9',
+        audience: 'teacher',
+        audienceLabel: 'សម្រាប់គ្រូបង្រៀន',
+        countLabel: '១៨ មេរៀនពេញ',
+        rating: '4.9',
+        reviews: 64,
+        price: 15.00,
+        coverTheme: 'from-crimson via-red-900 to-navy',
+        desc: 'ស្លាយបង្រៀនរចនាឡើងតាមកម្មវិធីសិក្សាថ្មីរបស់ក្រសួងអប់រំ មានរូបភាពប្រវត្តិសាស្ត្រ ផែនទីបង្ហាញទីតាំង សំណួរពិភាក្សា និងអាចកែប្រែបាន ១០០%។',
+        toc: [
+          'ជំពូកទី១៖ ប្រទេសកម្ពុជាក្រោមអាណាព្យាបាលបារាំង (១៨៦៣-១៩៥៣)',
+          'ជំពូកទី២៖ ព្រះរាជាណាចក្រកម្ពុជាទី១ (សង្គមរាស្ត្រនិយម)',
+          'ជំពូកទី៣៖ សាធារណរដ្ឋខ្មែរ និងរបបកម្ពុជាប្រជាធិបតេយ្យ',
+          'ជំពូកទី៤៖ សាធារណរដ្ឋប្រជាមានិតកម្ពុជា ដល់បច្ចុប្បន្ន'
+        ],
+        samples: [
+          { heading: 'មេរៀនទី១៖ ការដាក់អាណាព្យាបាលបារាំងលើកម្ពុជា', body: '• មូលហេតុដែលបារាំងចាប់អារម្មណ៍លើឥណ្ឌូចិន និងទន្លេមេគង្គ\n• សន្ធិសញ្ញាថ្ងៃទី ១១ ខែសីហា ឆ្នាំ១៨៦៣ រវាងព្រះបាទនរោត្តម និងលោក ឌូដា ដឺឡាក្រេ' },
+          { heading: 'តារាងប្រៀបធៀបសម័យកាលសំខាន់ៗ (១៩៥៣–១៩៩៣)', body: '• ១៩៥៣–១៩៧០៖ សម័យសង្គមរាស្ត្រនិយម (ឯករាជ្យពេញលេញ)\n• ១៩៧០–១៩៧៥៖ សម័យសាធារណរដ្ឋខ្មែរ\n• ១៩៧៥–១៩៧៩៖ របបកម្ពុជាប្រជាធិបតេយ្យ' },
+          { heading: 'សំណួរត្រិះរិះពិភាក្សាក្នុងថ្នាក់ (Class Activity)', body: '១. តើកត្តាអ្វីខ្លះដែលជំរុញឱ្យព្រះបាទនរោត្តម សម្រេចព្រះទ័យចុះសន្ធិសញ្ញាជាមួយបារាំង?\n២. ចូរវិភាគពីផលវិជ្ជមាន និងអវិជ្ជមាននៃអាណាព្យាបាលបារាំង។' }
+        ]
+      },
+      {
+        id: 2,
+        title: 'សៀវភៅសង្ខេប និងវិញ្ញាសាត្រៀមប្រឡងបាក់ឌុប ប្រវត្តិវិទ្យា ថ្នាក់ទី១២',
+        grade: '12',
+        gradeLabel: 'ថ្នាក់ទី១២ (បាក់ឌុប)',
+        format: 'book',
+        formatBadge: 'PDF + បោះពុម្ព',
+        audience: 'student',
+        audienceLabel: 'សម្រាប់សិស្ស',
+        countLabel: '១៦៨ ទំព័រ',
+        rating: '5.0',
+        reviews: 92,
+        price: 6.50,
+        coverTheme: 'from-navy via-slate-800 to-amber-900',
+        desc: 'សង្ខេបខ្លឹមសារមេរៀនខ្លីៗងាយចាំ ភ្ជាប់ជាមួយកាលប្បវត្តិព្រឹត្តិការណ៍សំខាន់ៗ និងវិញ្ញាសាត្រៀមបាក់ឌុប ២០ ឈុត ព្រមទាំងអត្រាកំណែលម្អិត។',
+        toc: [
+          'ផ្នែកទី១៖ សង្ខេបខ្លឹមសារមេរៀនទាំង ៤ ជំពូក តាមចំណុចគន្លឹះ',
+          'ផ្នែកទី២៖ តារាងកាលប្បវត្តិប្រវត្តិសាស្ត្រខ្មែរ និងពិភពលោក',
+          'ផ្នែកទី៣៖ វិញ្ញាសាត្រៀមប្រឡងបាក់ឌុប ២០ វិញ្ញាសា + ចម្លើយគំរូ'
+        ],
+        samples: [
+          { heading: 'គន្លឹះសរសេរចម្លើយប្រវត្តិវិទ្យាឱ្យបានពិន្ទុខ្ពស់', body: '១. កំណត់កាលបរិច្ឆេទ និងទីតាំងឱ្យបានច្បាស់លាស់\n២. រៀបរាប់មូលហេតុ ព្រឹត្តិការណ៍ និងលទ្ធផលតាមលំដាប់លំដោយ' },
+          { heading: 'សង្ខេប៖ សង្គ្រាមលោកលើកទី២ (១៩៣៩–១៩៤៥)', body: '• ភាគីអ័ក្ស៖ អាល្លឺម៉ង់ អ៊ីតាលី ជប៉ុន\n• ភាគីសម្ព័ន្ធមិត្ត៖ អង់គ្លេស បារាំង សហភាពសូវៀត សហរដ្ឋអាមេរិក' },
+          { heading: 'វិញ្ញាសាគំរូទី១៖ កិច្ចព្រមព្រៀងសន្តិភាពទីក្រុងប៉ារីស', body: 'សំណួរ៖ តើកិច្ចព្រមព្រៀងទីក្រុងប៉ារីស ថ្ងៃទី២៣ ខែតុលា ឆ្នាំ១៩៩១ មានខ្លឹមសារសំខាន់ៗអ្វីខ្លះ?' }
+        ]
+      },
+      {
+        id: 3,
+        title: 'ស្លាយបង្រៀនប្រវត្តិវិទ្យា ថ្នាក់ទី១០ (បែប Concept Map & Visual - ២០ មេរៀន)',
+        grade: '10',
+        gradeLabel: 'ថ្នាក់ទី១០',
+        format: 'pptx',
+        formatBadge: '.PPTX Visual',
+        audience: 'teacher',
+        audienceLabel: 'សម្រាប់គ្រូបង្រៀន',
+        countLabel: '២០ មេរៀន',
+        rating: '4.8',
+        reviews: 38,
+        price: 12.00,
+        coverTheme: 'from-amber-800 via-crimson to-slate-900',
+        desc: 'រចនាបែបផែនទីគំនិត (Concept Map) ជួយឱ្យសិស្សថ្នាក់ទី១០ ងាយយល់ពីអារ្យធម៌បុរាណពិភពលោក និងប្រវត្តិសាស្ត្រខ្មែរសម័យមុនអង្គរ។',
+        toc: [
+          'ជំពូកទី១៖ បុរេប្រវត្តិសាស្ត្រ និងអារ្យធម៌មេសូប៉ូតាមី អេហ្ស៊ីប',
+          'ជំពូកទី២៖ អារ្យធម៌ឥណ្ឌា និងចិនបុរាណ',
+          'ជំពូកទី៣៖ អាណាចក្រភ្នំ និងចេនឡា'
+        ],
+        samples: [
+          { heading: 'អារ្យធម៌អេហ្ស៊ីបបុរាណ និងទន្លេនីល', body: '• ទន្លេនីលជាប្រភពជីវិត និងកសិកម្មរបស់ជនជាតិអេហ្ស៊ីប\n• ការកសាងប្រាសាទពីរ៉ាមីត និងអក្សររូបភាព (Hieroglyphs)' },
+          { heading: 'ការកកើតអាណាចក្រភ្នំ (ហ្វូណន)', body: '• រាជធានីវ្យាធបុរៈ និងកំពង់ផែអូរកែវ\n• ឥទ្ធិពលអារ្យធម៌ឥណ្ឌាលើសង្គមខ្មែរបុរាណ' },
+          { heading: 'ផែនទីគំនិត៖ មូលហេតុនៃការបង្រួបបង្រួមចេនឡា', body: 'ព្រះបាទជ័យវរ្ម័នទី២ បានប្រកាសឯករាជ្យពីជ្វា នៅលើភ្នំគូលែន ក្នុងឆ្នាំ ៨០២។' }
+        ]
+      },
+      {
+        id: 4,
+        title: 'ស្លាយបង្រៀនប្រវត្តិវិទ្យា ថ្នាក់ទី៩ (ត្រៀមប្រឡងឌីប្លូម - ១៥ មេរៀន)',
+        grade: '9',
+        gradeLabel: 'ថ្នាក់ទី៩ (ឌីប្លូម)',
+        format: 'pptx',
+        formatBadge: '.PPTX 16:9',
+        audience: 'teacher',
+        audienceLabel: 'សម្រាប់គ្រូបង្រៀន',
+        countLabel: '១៥ មេរៀន',
+        rating: '4.9',
+        reviews: 51,
+        price: 10.00,
+        coverTheme: 'from-slate-900 via-crimsonDark to-amber-800',
+        desc: 'ឈុតស្លាយបង្រៀនសម្រាប់ថ្នាក់ទី៩ គ្របដណ្តប់គ្រប់មេរៀនត្រៀមប្រឡងសញ្ញាបត្រមធ្យមសិក្សាបឋមភូមិ ជាមួយសំណួរពហុជ្រើសរើស។',
+        toc: [
+          'មេរៀនទី១៖ ប្រទេសកម្ពុជាសម័យក្រោយអង្គរ (សតវត្សទី១៥–១៩)',
+          'មេរៀនទី២៖ ការតស៊ូរបស់វីរបុរសខ្មែរប្រឆាំងអាណានិគមបារាំង',
+          'មេរៀនទី៣៖ ពិភពលោកក្រោយសង្គ្រាមលោកលើកទី២'
+        ],
+        samples: [
+          { heading: 'សម័យចតុមុខ និងសម័យលង្វែក', body: '• ព្រះបាទពញាយ៉ាត លើករាជធានីពីអង្គរមកទួលបាសាន និងចតុមុខ\n• ព្រះបាទអង្គចន្ទទី១ កសាងបន្ទាយលង្វែកជាមជ្ឈមណ្ឌលវប្បធម៌' },
+          { heading: 'ចលនាតស៊ូរបស់អាចារ្យស្វា និងពោធិ៍កំបោរ', body: '• ការក្រោកឈរប្រឆាំងការត្រួតត្រារបស់បារាំងនៅឆ្នាំ ១៨៦៥–១៨៦៧' },
+          { heading: 'សំណួរវាស់ស្ទង់ចំណេះដឹង (Quiz)', body: 'តើព្រះបាទជ័យជេដ្ឋាទី២ បានកសាងរាជធានីឧដុង្គនៅឆ្នាំណា?' }
+        ]
+      },
+      {
+        id: 5,
+        title: 'សៀវភៅផែនទីគំនិត (Mind Map) ប្រវត្តិសាស្ត្រខ្មែរ សម័យអង្គរ ដល់បច្ចុប្បន្ន',
+        grade: '12',
+        gradeLabel: 'ថ្នាក់ទី៩–១២',
+        format: 'book',
+        formatBadge: 'PDF ពណ៌ធម្មជាតិ',
+        audience: 'student',
+        audienceLabel: 'សម្រាប់សិស្ស',
+        countLabel: '៩៦ ទំព័រ (A4)',
+        rating: '4.9',
+        reviews: 77,
+        price: 5.00,
+        coverTheme: 'from-amber-700 via-red-800 to-navy',
+        desc: 'បង្រួមមេរៀនវែងៗឱ្យមកនៅត្រឹមដ្យាក្រាម Mind Map មួយទំព័រក្នុងមួយមេរៀន ជួយឱ្យសិស្សចងចាំព្រឹត្តិការណ៍ និងឆ្នាំសំខាន់ៗបានលឿនទ្វេដង។',
+        toc: [
+          'Mind Map ១៖ ចក្រភពអង្គរ (៨០២–១៤៣១)',
+          'Mind Map ២៖ សម័យកណ្តាល (ចតុមុខ លង្វែក ឧដុង្គ)',
+          'Mind Map ៣៖ សម័យអាណាព្យាបាលបារាំង និងព្រះរាជបូជនីយកិច្ចទាមទារឯករាជ្យ',
+          'Mind Map ៤៖ ដំណើរឆ្ពោះទៅរកសន្តិភាព និងនយោបាយឈ្នះ-ឈ្នះ'
+        ],
+        samples: [
+          { heading: 'Mind Map៖ រាជ្យព្រះបាទជ័យវរ្ម័នទី៧ (១១៨១–១២១៨)', body: '• ពង្រីកវិសាលភាពទឹកដីធំទូលាយបំផុត\n• កសាងប្រាសាទបាយ័ន តាព្រហ្ម ព្រះខ័ន មន្ទីរពេទ្យ ១០២ និងសាលាសំណាក់ ១២១' },
+          { heading: 'Mind Map៖ ព្រះរាជបូជនីយកិច្ចទាមទារឯករាជ្យ (៩ វិច្ឆិកា ១៩៥៣)', body: '• ដំណាក់កាលការទូតនៅបារាំង កាណាដា អាមេរិក ជប៉ុន ថៃ និងតំបន់ស្វយ័ត' },
+          { heading: 'របៀបប្រើប្រាស់សៀវភៅ Mind Map ឱ្យមានប្រសិទ្ធភាព', body: 'អានមើលមែកធាងធំៗជាមុន រួចបិទសៀវភៅហើយសាកល្បងគូរឡើងវិញដោយខ្លួនឯង។' }
+        ]
+      },
+      {
+        id: 6,
+        title: 'ស្លាយបង្រៀនប្រវត្តិវិទ្យា ថ្នាក់ទី៨ (១៤ មេរៀនពេញលេញ អក្សរធំច្បាស់)',
+        grade: '8',
+        gradeLabel: 'ថ្នាក់ទី៨',
+        format: 'pptx',
+        formatBadge: '.PPTX 16:9',
+        audience: 'teacher',
+        audienceLabel: 'សម្រាប់គ្រូបង្រៀន',
+        countLabel: '១៤ មេរៀន',
+        rating: '4.8',
+        reviews: 29,
+        price: 9.00,
+        coverTheme: 'from-navy via-crimson to-slate-800',
+        desc: 'ស្លាយបង្រៀនថ្នាក់ទី៨ រៀបចំតាមលំដាប់ជំហានបង្រៀន (រំឭកមេរៀនចាស់ ខ្លឹមសារថ្មី ពង្រឹងពុទ្ធិ និងកិច្ចការផ្ទះ)។',
+        toc: [
+          'ជំពូកទី១៖ ប្រវត្តិសាស្ត្រខ្មែរសម័យអង្គរ (ត)',
+          'ជំពូកទី២៖ ប្រវត្តិសាស្ត្រតំបន់អាស៊ីអាគ្នេយ៍',
+          'ជំពូកទី៣៖ បដិវត្តន៍ឧស្សាហកម្ម និងការរីកចម្រើនវិទ្យាសាស្ត្រ'
+        ],
+        samples: [
+          { heading: 'ប្រាសាទអង្គរវត្ត និងស្នាព្រះហស្តព្រះបាទសូរ្យវរ្ម័នទី២', body: '• កសាងឡើងនៅសតវត្សទី១២ ដើម្បីឧទ្ទិសដល់ព្រះវិស្ណុ\n• ជាស្នាដៃស្ថាបត្យកម្ម និងចម្លាក់លៀនដ៏អស្ចារ្យបំផុត' },
+          { heading: 'ការរីកចម្រើននៃបដិវត្តន៍ឧស្សាហកម្មនៅអឺរ៉ុប', body: '• ការបង្កើតម៉ាស៊ីនដើរដោយចំហាយទឹករបស់លោក James Watt' },
+          { heading: 'សំណួរពង្រឹងពុទ្ធិចុងមេរៀន', body: 'ចូររៀបរាប់ពីកត្តាដែលធ្វើឱ្យចក្រភពអង្គររុងរឿងខ្លាំងក្លានៅសតវត្សទី១២។' }
+        ]
+      },
+      {
+        id: 7,
+        title: 'ស្លាយបង្រៀនប្រវត្តិវិទ្យា ថ្នាក់ទី៧ (ចក្រភពអង្គរ និងអារ្យធម៌ខ្មែរ)',
+        grade: '7',
+        gradeLabel: 'ថ្នាក់ទី៧',
+        format: 'pptx',
+        formatBadge: '.PPTX Illustrated',
+        audience: 'teacher',
+        audienceLabel: 'សម្រាប់គ្រូបង្រៀន',
+        countLabel: '១៣ មេរៀន',
+        rating: '4.9',
+        reviews: 34,
+        price: 9.00,
+        coverTheme: 'from-crimson via-amber-800 to-navy',
+        desc: 'រចនាឡើងជាមួយរូបភាពគំនូរ និងពណ៌ស្រស់ស្អាត ទាក់ទាញចំណាប់អារម្មណ៍សិស្សថ្នាក់ទី៧ ឱ្យស្រឡាញ់មុខវិជ្ជាប្រវត្តិវិទ្យាតាំងពីដំបូង។',
+        toc: [
+          'ជំពូកទី១៖ សញ្ញាណទូទៅនៃប្រវត្តិវិទ្យា និងបុរេប្រវត្តិសាស្ត្រខ្មែរ',
+          'ជំពូកទី២៖ អាណាចក្រភ្នំ និងអាណាចក្រចេនឡា',
+          'ជំពូកទី៣៖ ការកកើតចក្រភពអង្គរ'
+        ],
+        samples: [
+          { heading: 'តើប្រវត្តិវិទ្យាជាអ្វី? ហេតុអ្វីយើងត្រូវរៀនប្រវត្តិវិទ្យា?', body: '• ប្រវត្តិវិទ្យាគឺជាការសិក្សាពីព្រឹត្តិការណ៍អតីតកាលរបស់មនុស្សជាតិ\n• ជួយឱ្យយើងស្គាល់ឫសគល់ និងអត្តសញ្ញាណជាតិរបស់ខ្លួន' },
+          { heading: 'ស្ថានីយបុរេប្រវត្តិសាស្ត្រសំខាន់ៗនៅកម្ពុជា', body: '• ល្អាងស្ពាន (បាត់ដំបង), សំរោងសែន (កំពង់ឆ្នាំង), ម្លូព្រៃ (ព្រះវិហារ)' },
+          { heading: 'ល្បែងសំណួរ-ចម្លើយរហ័សសម្រាប់សិស្សថ្នាក់ទី៧', body: 'តើស្ថានីយបុរេប្រវត្តិសំរោងសែន ស្ថិតនៅក្នុងខេត្តណា?' }
+        ]
+      },
+      {
+        id: 8,
+        title: 'សៀវភៅកម្រងសំណួរ-ចម្លើយ ប្រវត្តិវិទ្យា ថ្នាក់ទី១១ (សម្រាប់សិស្ស និងគ្រូ)',
+        grade: '11',
+        gradeLabel: 'ថ្នាក់ទី១១',
+        format: 'book',
+        formatBadge: 'PDF + Print',
+        audience: 'student',
+        audienceLabel: 'សម្រាប់សិស្ស',
+        countLabel: '១៤០ ទំព័រ',
+        rating: '4.7',
+        reviews: 25,
+        price: 4.50,
+        coverTheme: 'from-slate-800 via-navy to-crimson',
+        desc: 'ប្រមូលផ្តុំសំណួរ-ចម្លើយគ្រប់មេរៀនថ្នាក់ទី១១ ជួយត្រៀមលក្ខណៈមូលដ្ឋានគ្រឹះមុនឈានចូលថ្នាក់ទី១២។',
+        toc: [
+          'ជំពូកទី១៖ ពិភពលោកចុងសតវត្សទី១៩ និងដើមសតវត្សទី២០',
+          'ជំពូកទី២៖ សង្គ្រាមលោកលើកទី១ និងបដិវត្តន៍រុស្ស៊ី',
+          'ជំពូកទី៣៖ ប្រទេសកម្ពុជាក្រោមអាណានិគមបារាំង (១៨៦៣–១៩៣៩)'
+        ],
+        samples: [
+          { heading: 'សំណួរទី១៖ មូលហេតុនៃការផ្ទុះសង្គ្រាមលោកលើកទី១ (១៩១៤–១៩១៨)', body: '• ការប្រកួតប្រជែងអាណានិគម និងសេដ្ឋកិច្ចរវាងមហាអំណាចអឺរ៉ុប\n• ការធ្វើឃាតរជ្ជទាយាទអូទ្រីស-ហុងគ្រី នៅទីក្រុងសារ៉ាយ៉េវ៉ូ' },
+          { heading: 'សំណួរទី២៖ ផលវិបាកនៃសង្គ្រាមលោកលើកទី១', body: '• មនុស្សស្លាប់ និងរបួសរាប់សិបលាននាក់ និងការបង្កើតសង្គមប្រជាជាតិ' },
+          { heading: 'លំហាត់អនុវត្តប្រចាំជំពូក', body: 'មានសំណួរត្រិះរិះចំនួន ៨៥ សំណួរ ព្រមទាំងចម្លើយក្បោះក្បាយ។' }
+        ]
+      },
+      {
+        id: 9,
+        title: 'ឈុតពិសេសត្រៀមបាក់ឌុប ថ្នាក់ទី១២ (ស្លាយ ១៨ មេរៀន + សៀវភៅសង្ខេប)',
+        grade: '12',
+        gradeLabel: 'ថ្នាក់ទី១២ (Bundle)',
+        format: 'bundle',
+        formatBadge: 'BUNDLE .PPTX + PDF',
+        audience: 'teacher',
+        audienceLabel: 'គ្រូ & សិស្ស',
+        countLabel: '១៨ ស្លាយ + សៀវភៅ',
+        rating: '5.0',
+        reviews: 108,
+        price: 18.00,
+        coverTheme: 'from-crimson via-slate-900 to-gold',
+        desc: 'ឈុតសន្សំសំចៃបំផុត! ទទួលបានទាំងស្លាយបង្រៀនថ្នាក់ទី១២ ពេញមួយឆ្នាំ (.pptx) និងសៀវភៅសង្ខេបវិញ្ញាសាត្រៀមបាក់ឌុប (PDF)។',
+        toc: [
+          'ឈុតស្លាយបង្រៀន PowerPoint ថ្នាក់ទី១២ ចំនួន ១៨ មេរៀនពេញ',
+          'សៀវភៅសង្ខេប និងវិញ្ញាសាត្រៀមបាក់ឌុប ២០ ឈុត (PDF)',
+          'កញ្ចប់ Fonts ខ្មែរស្តង់ដារ និងតារាងកាលប្បវត្តិប្រវត្តិសាស្ត្រ'
+        ],
+        samples: [
+          { heading: 'អត្ថប្រយោជន៍នៃឈុតពិសេស Bacc II Complete Pack', body: '• គ្រូបង្រៀនអាចប្រើស្លាយបង្រៀនផ្ទាល់ និងចែកសៀវភៅសង្ខេបដល់សិស្ស\n• សន្សំថវិកាបាន ២៥% ធៀបនឹងការទិញរាយ' },
+          { heading: 'គំរូស្លាយវិភាគព្រឹត្តិការណ៍ប្រវត្តិសាស្ត្រ', body: 'បង្ហាញពីទំនាក់ទំនងរវាងនយោបាយ សេដ្ឋកិច្ច និងសង្គមកម្ពុជាសម័យទំនើប។' },
+          { heading: 'វិញ្ញាសាត្រៀមប្រឡងបាក់ឌុប ២០២៦', body: 'រៀបចំតាមទម្រង់វិញ្ញាសាផ្លូវការរបស់ក្រសួងអប់រំ យុវជន និងកីឡា។' }
+        ]
+      },
+      {
+        id: 10,
+        title: 'ឈុតស្លាយបង្រៀនមធ្យមសិក្សាបឋមភូមិ (ថ្នាក់ទី៧ ទី៨ និងទី៩ ពេញលេញ)',
+        grade: '9',
+        gradeLabel: 'ថ្នាក់ទី៧–៩ (Bundle)',
+        format: 'bundle',
+        formatBadge: '3-GRADE BUNDLE',
+        audience: 'teacher',
+        audienceLabel: 'សម្រាប់គ្រូបង្រៀន',
+        countLabel: '៤២ មេរៀន (.pptx)',
+        rating: '4.9',
+        reviews: 44,
+        price: 24.00,
+        coverTheme: 'from-navy via-amber-900 to-crimsonDark',
+        desc: 'សម្រាប់លោកគ្រូអ្នកគ្រូបង្រៀនកម្រិតអនុវិទ្យាល័យ! ទទួលបានស្លាយបង្រៀនទាំង ៣ កម្រិតថ្នាក់ (ទី៧ ទី៨ និងទី៩) សរុប ៤២ មេរៀន។',
+        toc: [
+          'ស្លាយបង្រៀនប្រវត្តិវិទ្យា ថ្នាក់ទី៧ (១៣ មេរៀន)',
+          'ស្លាយបង្រៀនប្រវត្តិវិទ្យា ថ្នាក់ទី៨ (១៤ មេរៀន)',
+          'ស្លាយបង្រៀនប្រវត្តិវិទ្យា ថ្នាក់ទី៩ ត្រៀមឌីប្លូម (១៥ មេរៀន)'
+        ],
+        samples: [
+          { heading: 'កញ្ចប់ស្លាយពេញលេញសម្រាប់គ្រូអនុវិទ្យាល័យ', body: '• គ្របដណ្តប់កម្មវិធីសិក្សា ៣ ឆ្នាំពេញ (ថ្នាក់ទី៧ ដល់ទី៩)\n• រចនាបថឯកភាពគ្នា ងាយស្រួលបង្រៀន និងកែសម្រួល' },
+          { heading: 'ឧទាហរណ៍៖ ការប្រៀបធៀបសម័យអង្គរ និងសម័យលង្វែក', body: 'មានតារាងប្រៀបធៀបច្បាស់លាស់ ជួយសិស្សងាយចាប់បានខ្លឹមសារសំខាន់។' },
+          { heading: 'ភ្ជាប់មកជាមួយសំណួរត្រៀមប្រឡងឆមាសទី១ និងទី២', body: 'ជួយកាត់បន្ថយពេលវេលារៀបចំឯកសាររបស់លោកគ្រូអ្នកគ្រូបានរាប់សិបម៉ោង។' }
+        ]
+      }
+    ];
+
+    // Format Price Helper ($ USD or ៛ KHR)
+    function formatPrice(usdAmount) {
+      if (currency === 'USD') {
+        return '$' + Number(usdAmount).toFixed(2);
+      } else {
+        const khr = Math.round((Number(usdAmount) * EXCHANGE_RATE) / 100) * 100;
+        return khr.toLocaleString('en-US') + ' ៛';
+      }
+    }
+
+    // Update static price tags (like Hero featured bundle)
+    function updateAllDisplayedPrices() {
+      document.querySelectorAll('[data-price-usd]').forEach(el => {
+        const usd = parseFloat(el.getAttribute('data-price-usd'));
+        el.textContent = formatPrice(usd);
+      });
+      renderProducts();
+      renderCart();
+    }
+
+    // Toggle USD / KHR Currency
+    function toggleCurrency() {
+      currency = currency === 'USD' ? 'KHR' : 'USD';
+      const badge = document.getElementById('currency-badge');
+      const label = document.getElementById('currency-label');
+      if (currency === 'USD') {
+        badge.textContent = '$';
+        label.textContent = 'USD ($)';
+      } else {
+        badge.textContent = '៛';
+        label.textContent = 'KHR (៛)';
+      }
+      updateAllDisplayedPrices();
+      showToast('ប្តូររូបិយប័ណ្ណ', currency === 'USD' ? 'បង្ហាញតម្លៃជាដុល្លារ ($ USD)' : 'បង្ហាញតម្លៃជារៀល (1$ = 4,100៛)');
+    }
+
+    // Render Product Catalog Grid
+    function renderProducts() {
+      const grid = document.getElementById('product-grid');
+      const emptyState = document.getElementById('empty-state');
+      const counter = document.getElementById('result-counter');
+
+      const filtered = products.filter(p => {
+        const matchSearch = p.title.toLowerCase().includes(filters.search.toLowerCase()) ||
+                            p.desc.toLowerCase().includes(filters.search.toLowerCase()) ||
+                            p.gradeLabel.toLowerCase().includes(filters.search.toLowerCase());
+        const matchAudience = filters.audience === 'all' || p.audience === filters.audience || (filters.audience === 'student' && p.format === 'bundle');
+        const matchFormat = filters.format === 'all' || p.format === filters.format;
+        const matchGrade = filters.grade === 'all' || p.grade === filters.grade;
+        return matchSearch && matchAudience && matchFormat && matchGrade;
+      });
+
+      counter.textContent = `បង្ហាញផលិតផលចំនួន ${filtered.length} មុខ`;
+
+      if (filtered.length === 0) {
+        grid.innerHTML = '';
+        emptyState.classList.remove('hidden');
+        return;
+      }
+      emptyState.classList.add('hidden');
+
+      grid.innerHTML = filtered.map(product => {
+        const isSlide = product.format === 'pptx';
+        const isBundle = product.format === 'bundle';
+
+        return `
+          <article class="bg-white rounded-3xl border border-amber-900/10 shadow-soft hover:shadow-card transition-all duration-300 flex flex-col overflow-hidden group">
+            <!-- Custom Illustrated Book / Slide Cover Mockup -->
+            <div class="relative h-52 bg-gradient-to-br ${product.coverTheme} p-5 flex flex-col justify-between overflow-hidden">
+              <!-- Top Badges -->
+              <div class="flex items-center justify-between gap-2 z-10">
+                <span class="px-2.5 py-1 rounded-lg bg-white/95 text-navy text-[11px] font-bold shadow-xs">
+                  ${product.gradeLabel}
+                </span>
+                <span class="px-2.5 py-1 rounded-lg bg-gold text-navy font-sans font-extrabold text-[10px] uppercase tracking-wider shadow-xs">
+                  ${product.formatBadge}
+                </span>
+              </div>
+
+              <!-- Center Visual Mockup (Slide Frame vs Book Spine) -->
+              <div class="my-auto flex items-center justify-center z-10 py-2">
+                ${isSlide ? `
+                  <div class="w-44 h-28 rounded-xl bg-parchment text-navy p-3 slide-frame border border-gold/70 flex flex-col justify-between group-hover:scale-105 transition-transform">
+                    <div class="flex items-center justify-between border-b border-amber-900/15 pb-1">
+                      <span class="text-[8px] font-bold text-crimson uppercase">HistoryEdu Slide</span>
+                      <span class="w-2 h-2 rounded-full bg-gold"></span>
+                    </div>
+                    <p class="font-koulen text-[11px] text-navy line-clamp-2 leading-snug">${product.title}</p>
+                    <div class="flex items-center justify-between text-[8px] font-sans text-slate-500">
+                      <span>${product.countLabel}</span>
+                      <span class="font-bold text-crimson">PPTX</span>
+                    </div>
+                  </div>
+                ` : isBundle ? `
+                  <div class="relative flex items-center justify-center group-hover:scale-105 transition-transform">
+                    <div class="w-36 h-24 rounded-xl bg-parchment text-navy p-2.5 slide-frame border border-gold -rotate-3 flex flex-col justify-between">
+                      <span class="text-[8px] font-bold text-crimson">SLIDES + BOOK</span>
+                      <p class="font-koulen text-[10px] leading-tight line-clamp-2">${product.title}</p>
+                      <span class="text-[8px] font-sans text-slate-500">All-in-One Pack</span>
+                    </div>
+                    <div class="w-16 h-24 -ml-4 rotate-6 rounded-r-lg bg-crimson border border-amber-300 p-1.5 book-spine flex flex-col justify-between text-white">
+                      <span class="text-[7px] text-amber-300 font-bold">GUIDE</span>
+                      <span class="font-koulen text-[9px] leading-tight">សៀវភៅ</span>
+                      <span class="text-[7px] font-sans">PDF</span>
+                    </div>
+                  </div>
+                ` : `
+                  <div class="w-28 h-34 rounded-r-xl rounded-l-sm bg-parchment text-navy p-3 book-spine border-l-4 border-crimson flex flex-col justify-between group-hover:scale-105 transition-transform">
+                    <span class="text-[8px] font-bold text-crimson uppercase">សៀវភៅសិក្សា</span>
+                    <p class="font-koulen text-[11px] text-navy line-clamp-3 leading-snug">${product.title}</p>
+                    <span class="text-[8px] font-sans font-bold text-amber-800">${product.countLabel}</span>
+                  </div>
+                `}
+              </div>
+
+              <!-- Subtle Decorative Circle -->
+              <div class="absolute -bottom-10 -right-10 w-36 h-36 rounded-full bg-white/10 pointer-events-none"></div>
+            </div>
+
+            <!-- Card Body -->
+            <div class="p-5 flex-1 flex flex-col justify-between space-y-4">
+              <div>
+                <!-- Audience & Rating Row -->
+                <div class="flex items-center justify-between gap-2 text-xs mb-2">
+                  <span class="px-2.5 py-0.5 rounded-md font-bold ${product.audience === 'teacher' ? 'bg-crimson/10 text-crimson' : 'bg-navy/10 text-navy'}">
+                    ${product.audienceLabel}
+                  </span>
+                  <span class="font-sans font-bold text-amber-600 flex items-center gap-1">
+                    ★ ${product.rating} <span class="text-slate-400 font-normal">(${product.reviews})</span>
+                  </span>
+                </div>
+
+                <!-- Product Title -->
+                <h3 class="font-koulen text-base sm:text-lg text-navy leading-snug line-clamp-2 group-hover:text-crimson transition-colors">
+                  ${product.title}
+                </h3>
+
+                <!-- Meta Specs -->
+                <p class="text-xs text-slate-500 mt-1.5 flex items-center gap-2">
+                  <span>📄 ${product.countLabel}</span>
+                  <span>•</span>
+                  <span>ផ្ញើភ្លាមៗតាម Telegram</span>
+                </p>
+              </div>
+
+              <!-- Price & Action Buttons -->
+              <div class="pt-3 border-t border-slate-100 space-y-3">
+                <div class="flex items-baseline justify-between">
+                  <span class="text-xs text-slate-500">តម្លៃ៖</span>
+                  <div class="text-right">
+                    <span class="font-sans font-extrabold text-xl text-crimson">${formatPrice(product.price)}</span>
+                    <span class="block text-[11px] font-sans text-slate-400">
+                      ${currency === 'USD' ? `≈ ${(Math.round((product.price * EXCHANGE_RATE)/100)*100).toLocaleString()} ៛` : `≈ $${product.price.toFixed(2)} USD`}
+                    </span>
+                  </div>
+                </div>
+
+                <div class="grid grid-cols-2 gap-2">
+                  <button onclick="openPreviewModal(${product.id})" class="py-2.5 px-3 rounded-xl bg-parchment hover:bg-amber-100 text-navy border border-slate-200 text-xs font-bold transition-colors">
+                    មើលគំរូ
+                  </button>
+                  <button onclick="addToCart(${product.id})" class="py-2.5 px-3 rounded-xl bg-navy hover:bg-crimson text-white text-xs font-bold shadow-xs transition-colors">
+                    + ចូលកន្ត្រក
+                  </button>
+                </div>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    // Filter Controls
+    function setFilter(group, value) {
+      filters[group] = value;
+
+      // Update active pill UI
+      document.querySelectorAll(`[data-filter-group="${group}"]`).forEach(btn => {
+        const isActive = btn.getAttribute('data-filter-val') === value;
+        if (group === 'audience') {
+          btn.className = isActive
+            ? 'filter-pill active px-3.5 py-2 rounded-xl text-xs font-bold transition-all bg-navy text-white shadow-sm'
+            : 'filter-pill px-3.5 py-2 rounded-xl text-xs font-bold transition-all bg-parchment text-slate-700 hover:bg-amber-100';
+        } else {
+          btn.className = isActive
+            ? 'filter-pill active px-3.5 py-2 rounded-xl text-xs font-bold transition-all bg-crimson text-white shadow-sm'
+            : 'filter-pill px-3.5 py-2 rounded-xl text-xs font-bold transition-all bg-parchment text-slate-700 hover:bg-amber-100';
+        }
+      });
+
+      renderProducts();
+    }
+
+    function applyFilters() {
+      filters.search = document.getElementById('search-input').value;
+      filters.grade = document.getElementById('grade-select').value;
+      renderProducts();
+    }
+
+    function quickFilter(type, value) {
+      if (type === 'audience') setFilter('audience', value);
+      if (type === 'format') setFilter('format', value);
+      if (type === 'grade') {
+        document.getElementById('grade-select').value = value;
+        filters.grade = value;
+        renderProducts();
+      }
+      document.getElementById('catalog').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function resetFilters() {
+      filters = { search: '', audience: 'all', format: 'all', grade: 'all' };
+      document.getElementById('search-input').value = '';
+      document.getElementById('grade-select').value = 'all';
+      setFilter('audience', 'all');
+      setFilter('format', 'all');
+    }
+
+    // =========================================================================
+    // PRODUCT PREVIEW MODAL LOGIC
+    // =========================================================================
+    let currentPreviewProduct = null;
+
+    function openPreviewModal(productId) {
+      const product = products.find(p => p.id === productId);
+      if (!product) return;
+      currentPreviewProduct = product;
+
+      document.getElementById('modal-badge').textContent = product.audienceLabel;
+      document.getElementById('modal-grade').textContent = product.gradeLabel;
+      document.getElementById('modal-title').textContent = product.title;
+      document.getElementById('modal-desc').textContent = product.desc;
+      document.getElementById('modal-spec-format').textContent = product.formatBadge;
+      document.getElementById('modal-spec-count').textContent = product.countLabel;
+      document.getElementById('modal-price').textContent = formatPrice(product.price);
+
+      // Render Table of Contents
+      document.getElementById('modal-toc').innerHTML = product.toc.map(item => `
+        <li class="flex items-start gap-2">
+          <span class="text-crimson font-bold mt-0.5">✓</span>
+          <span>${item}</span>
+        </li>
+      `).join('');
+
+      // Render Interactive Slide Switcher (Slide 1, 2, 3)
+      const switcher = document.getElementById('slide-switcher');
+      switcher.innerHTML = product.samples.map((_, idx) => `
+        <button onclick="selectSampleSlide(${idx})" id="sample-btn-${idx}" class="px-2.5 py-1 rounded-lg text-xs font-sans font-bold transition-all ${idx === 0 ? 'bg-crimson text-white' : 'bg-white text-navy border border-slate-200 hover:bg-amber-100'}">
+          គំរូទី ${idx + 1}
+        </button>
+      `).join('');
+
+      selectSampleSlide(0);
+
+      const addBtn = document.getElementById('modal-add-btn');
+      addBtn.onclick = () => {
+        addToCart(product.id);
+        closePreviewModal();
+      };
+
+      const modal = document.getElementById('preview-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function selectSampleSlide(index) {
+      if (!currentPreviewProduct) return;
+      const sample = currentPreviewProduct.samples[index];
+      document.getElementById('slide-header-left').textContent = `${currentPreviewProduct.gradeLabel} • HistoryEdu KH`;
+      document.getElementById('slide-header-right').textContent = `គំរូទី ${index + 1} / ${currentPreviewProduct.samples.length}`;
+      document.getElementById('slide-sample-heading').textContent = sample.heading;
+      document.getElementById('slide-sample-body').innerText = sample.body;
+
+      currentPreviewProduct.samples.forEach((_, idx) => {
+        const btn = document.getElementById(`sample-btn-${idx}`);
+        if (btn) {
+          btn.className = idx === index
+            ? 'px-2.5 py-1 rounded-lg text-xs font-sans font-bold transition-all bg-crimson text-white'
+            : 'px-2.5 py-1 rounded-lg text-xs font-sans font-bold transition-all bg-white text-navy border border-slate-200 hover:bg-amber-100';
+        }
+      });
+    }
+
+    function closePreviewModal() {
+      const modal = document.getElementById('preview-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    // =========================================================================
+    // SHOPPING CART & CHECKOUT LOGIC
+    // =========================================================================
+    function toggleCart(open) {
+      const drawer = document.getElementById('cart-drawer');
+      if (open) {
+        renderCart();
+        drawer.classList.remove('hidden');
+      } else {
+        drawer.classList.add('hidden');
+      }
+    }
+
+    function addToCart(productId) {
+      const product = products.find(p => p.id === productId);
+      if (!product) return;
+
+      const existing = cart.find(item => item.id === productId);
+      if (existing) {
+        existing.qty += 1;
+      } else {
+        cart.push({ ...product, qty: 1 });
+      }
+
+      updateCartBadge();
+      renderCart();
+      showToast('បានដាក់ចូលកន្ត្រក!', product.title);
+    }
+
+    function updateQty(productId, delta) {
+      const idx = cart.findIndex(item => item.id === productId);
+      if (idx === -1) return;
+      cart[idx].qty += delta;
+      if (cart[idx].qty <= 0) {
+        cart.splice(idx, 1);
+      }
+      updateCartBadge();
+      renderCart();
+    }
+
+    function updateCartBadge() {
+      const totalItems = cart.reduce((sum, item) => sum + item.qty, 0);
+      document.getElementById('cart-count').textContent = totalItems;
+    }
+
+    function calculateTotals() {
+      const subtotal = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
+      const discount = promoApplied ? subtotal * 0.15 : 0;
+      const total = subtotal - discount;
+      return { subtotal, discount, total };
+    }
+
+    function renderCart() {
+      const container = document.getElementById('cart-items-container');
+      const checkoutBtn = document.getElementById('proceed-checkout-btn');
+
+      if (cart.length === 0) {
+        container.innerHTML = `
+          <div class="text-center py-14 space-y-3">
+            <div class="w-14 h-14 rounded-2xl bg-amber-100 text-gold mx-auto flex items-center justify-center">
+              <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/></svg>
+            </div>
+            <p class="font-koulen text-lg text-navy">កន្ត្រកទំនិញនៅទំនេរ</p>
+            <p class="text-xs text-slate-500">សូមជ្រើសរើសស្លាយបង្រៀន ឬសៀវភៅប្រវត្តិវិទ្យាដាក់ចូលកន្ត្រក។</p>
+          </div>
+        `;
+        checkoutBtn.disabled = true;
+      } else {
+        checkoutBtn.disabled = false;
+        container.innerHTML = cart.map(item => `
+          <div class="bg-white p-3.5 rounded-2xl border border-slate-200/80 shadow-xs flex items-start justify-between gap-3">
+            <div class="flex-1 min-w-0">
+              <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-amber-100 text-amber-900">${item.gradeLabel}</span>
+              <h4 class="font-bold text-xs sm:text-sm text-navy mt-1 line-clamp-2">${item.title}</h4>
+              <p class="font-sans font-extrabold text-sm text-crimson mt-1">${formatPrice(item.price * item.qty)}</p>
+            </div>
+            <div class="flex items-center gap-1.5 bg-parchment rounded-xl p-1 border border-slate-200">
+              <button onclick="updateQty(${item.id}, -1)" class="w-6 h-6 rounded-lg bg-white hover:bg-slate-100 font-sans font-bold text-xs text-navy">−</button>
+              <span class="w-6 text-center font-sans font-bold text-xs">${item.qty}</span>
+              <button onclick="updateQty(${item.id}, 1)" class="w-6 h-6 rounded-lg bg-white hover:bg-slate-100 font-sans font-bold text-xs text-navy">+</button>
+            </div>
+          </div>
+        `).join('');
+      }
+
+      const { subtotal, discount, total } = calculateTotals();
+      document.getElementById('cart-subtotal').textContent = formatPrice(subtotal);
+
+      const discountRow = document.getElementById('discount-row');
+      if (promoApplied && subtotal > 0) {
+        discountRow.classList.remove('hidden');
+        discountRow.classList.add('flex');
+        document.getElementById('cart-discount').textContent = '-' + formatPrice(discount);
+      } else {
+        discountRow.classList.add('hidden');
+        discountRow.classList.remove('flex');
+      }
+
+      document.getElementById('cart-total').textContent = formatPrice(total);
+    }
+
+    function applyPromoCode() {
+      const code = document.getElementById('promo-input').value.trim().toUpperCase();
+      const statusEl = document.getElementById('promo-status');
+      statusEl.classList.remove('hidden');
+
+      if (code === 'HISTORY2026') {
+        promoApplied = true;
+        statusEl.textContent = '✓ ប្រើលេខកូដ HISTORY2026 ជោគជ័យ (បញ្ចុះតម្លៃ 15%)!';
+        statusEl.className = 'text-xs mt-1 font-bold text-emerald-700';
+        renderCart();
+      } else {
+        promoApplied = false;
+        statusEl.textContent = '✕ លេខកូដមិនត្រឹមត្រូវទេ។ សូមសាកល្បង HISTORY2026';
+        statusEl.className = 'text-xs mt-1 font-bold text-crimson';
+        renderCart();
+      }
+    }
+
+    // Checkout Modal Controls
+    function openCheckoutModal() {
+      toggleCart(false);
+      const { total } = calculateTotals();
+      document.getElementById('khqr-amount-display').textContent = formatPrice(total);
+
+      document.getElementById('checkout-form').classList.remove('hidden');
+      document.getElementById('receipt-view').classList.add('hidden');
+
+      const modal = document.getElementById('checkout-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeCheckoutModal() {
+      const modal = document.getElementById('checkout-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function toggleAddressField(show) {
+      const box = document.getElementById('address-box');
+      if (show) {
+        box.classList.remove('hidden');
+      } else {
+        box.classList.add('hidden');
+      }
+    }
+
+    function selectBank(bankName) {
+      selectedBank = bankName;
+      document.getElementById('selected-bank-label').textContent = `${bankName} • MERCHANT`;
+      document.querySelectorAll('.bank-tab').forEach(btn => {
+        const active = btn.getAttribute('data-bank') === bankName;
+        btn.className = active
+          ? 'bank-tab active py-2 px-3 rounded-xl text-xs font-sans font-extrabold bg-navy text-amber-300 shadow'
+          : 'bank-tab py-2 px-3 rounded-xl text-xs font-sans font-extrabold bg-white text-slate-700 border border-slate-200';
+      });
+    }
+
+    function submitOrder(e) {
+      e.preventDefault();
+      const name = document.getElementById('cust-name').value.trim();
+      const telegram = document.getElementById('cust-telegram').value.trim();
+      const delivery = document.querySelector('input[name="delivery"]:checked').value;
+      const address = document.getElementById('cust-address').value.trim();
+      const { total } = calculateTotals();
+      const orderId = 'HE-' + Math.floor(100000 + Math.random() * 900000);
+
+      const itemsText = cart.map((item, idx) =>
+        `${idx + 1}. ${item.title} (x${item.qty}) — ${formatPrice(item.price * item.qty)}`
+      ).join('\n');
+
+      const receipt = [
+        `វិក្កយបត្របញ្ជាទិញ — HistoryEdu KH`,
+        `លេខកូដបញ្ជាទិញ៖ #${orderId}`,
+        `------------------------------------`,
+        `អតិថិជន៖ ${name}`,
+        `Telegram / ទូរស័ព្ទ៖ ${telegram}`,
+        `វិធីទទួល៖ ${delivery}`,
+        address ? `អាសយដ្ឋាន៖ ${address}` : null,
+        `ធនាគារទូទាត់៖ ${selectedBank}`,
+        `------------------------------------`,
+        `បញ្ជីមុខទំនិញ៖`,
+        itemsText,
+        `------------------------------------`,
+        `ទឹកប្រាក់សរុប៖ ${formatPrice(total)} ${promoApplied ? '(បានបញ្ចុះតម្លៃ 15%)' : ''}`,
+        `សូមផ្ញើវិក្កយបត្រនេះទៅ @HistoryEduKH_Admin ដើម្បីទទួលឯកសារភ្លាមៗ!`
+      ].filter(Boolean).join('\n');
+
+      document.getElementById('receipt-summary-text').textContent = receipt;
+      document.getElementById('checkout-form').classList.add('hidden');
+      document.getElementById('receipt-view').classList.remove('hidden');
+      showToast('បញ្ជាទិញជោគជ័យ!', `លេខកូដ #${orderId}`);
+    }
+
+    function copyReceiptText() {
+      const text = document.getElementById('receipt-summary-text').textContent;
+      const textarea = document.createElement('textarea');
+      textarea.value = text;
+      document.body.appendChild(textarea);
+      textarea.select();
+      document.execCommand('copy');
+      document.body.removeChild(textarea);
+      showToast('បានចម្លងវិក្កយបត្រ!', 'អាច Paste ផ្ញើចូល Telegram បានភ្លាមៗ');
+    }
+
+    function finishAndResetOrder() {
+      cart = [];
+      promoApplied = false;
+      document.getElementById('promo-input').value = '';
+      document.getElementById('promo-status').classList.add('hidden');
+      updateCartBadge();
+      renderCart();
+      closeCheckoutModal();
+    }
+
+    // =========================================================================
+    // SELLER DEMO: ADD NEW PRODUCT DYNAMICALLY
+    // =========================================================================
+    function openAddProductModal() {
+      const modal = document.getElementById('add-product-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeAddProductModal() {
+      const modal = document.getElementById('add-product-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function handleAddProduct(e) {
+      e.preventDefault();
+      const title = document.getElementById('new-title').value.trim();
+      const grade = document.getElementById('new-grade').value;
+      const price = parseFloat(document.getElementById('new-price').value);
+      const format = document.getElementById('new-format').value;
+      const audience = document.getElementById('new-audience').value;
+      const countLabel = document.getElementById('new-count').value.trim();
+
+      const newProduct = {
+        id: Date.now(),
+        title,
+        grade,
+        gradeLabel: `ថ្នាក់ទី${grade === '7' ? '៧' : grade === '8' ? '៨' : grade === '9' ? '៩' : grade === '10' ? '១០' : grade === '11' ? '១១' : '១២'}`,
+        format,
+        formatBadge: format === 'pptx' ? '.PPTX 16:9' : format === 'bundle' ? 'BUNDLE' : 'PDF + Print',
+        audience,
+        audienceLabel: audience === 'teacher' ? 'សម្រាប់គ្រូបង្រៀន' : 'សម្រាប់សិស្ស',
+        countLabel,
+        rating: '5.0',
+        reviews: 1,
+        price,
+        coverTheme: 'from-crimson via-navy to-amber-800',
+        desc: 'ឯកសារមេរៀនប្រវត្តិវិទ្យាថ្មី រៀបចំយ៉ាងយកចិត្តទុកដាក់ សម្រាប់ជំនួយដល់ការបង្រៀន និងការសិក្សា។',
+        toc: [
+          'មេរៀនសង្ខេប និងខ្លឹមសារគន្លឹះសំខាន់ៗ',
+          'សំណួរពិភាក្សា និងលំហាត់អនុវត្តក្នុងថ្នាក់'
+        ],
+        samples: [
+          { heading: title, body: 'ខ្លឹមសារគំរូ៖ រៀបចំដោយប្រើពុម្ពអក្សរខ្មែរច្បាស់លាស់ ងាយស្រួលអាន និងកែសម្រួល។' },
+          { heading: 'ចំណុចសំខាន់នៃមេរៀន', body: '• វិភាគព្រឹត្តិការណ៍ប្រវត្តិសាស្ត្រតាមលំដាប់កាលប្បវត្តិ\n• ភ្ជាប់ជាមួយសំណួរត្រិះរិះ' }
+        ]
+      };
+
+      products.unshift(newProduct);
+      renderProducts();
+      closeAddProductModal();
+      e.target.reset();
+      showToast('បានបន្ថែមផលិតផលថ្មី!', title);
+    }
+
+    // Toast Helper
+    let toastTimeout;
+    function showToast(title, msg) {
+      const toast = document.getElementById('toast');
+      document.getElementById('toast-title').textContent = title;
+      document.getElementById('toast-msg').textContent = msg;
+      toast.classList.remove('translate-y-24', 'opacity-0');
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        toast.classList.add('translate-y-24', 'opacity-0');
+      }, 3200);
+    }
+
+    // Initial Render on Load
+    window.addEventListener('DOMContentLoaded', () => {
+      renderProducts();
+      renderCart();
+    });
+  </script>
+</body>
+</html>
